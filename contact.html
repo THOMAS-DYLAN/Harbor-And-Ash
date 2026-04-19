@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Location & Contact — Harbor & Ash</title>
+<meta name="description" content="Find Harbor & Ash — 12 Harbor View Drive, Coastal District. Contact us for reservations, catering, and private dining inquiries.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* CONTACT SPLIT */
+.contact-layout {
+  display:grid; grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 76px);
+}
+
+/* MAP SIDE */
+.map-side {
+  background:linear-gradient(135deg,var(--navy) 0%,#080705 60%,#12090300 100%);
+  padding:5rem; display:flex; flex-direction:column;
+  justify-content:center; align-items:flex-start;
+  position:relative; overflow:hidden;
+}
+.map-side::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 30% 40%, rgba(181,114,46,.07) 0%, transparent 65%);
+}
+.map-placeholder {
+  width:100%; max-width:480px; aspect-ratio:16/10;
+  background:var(--charcoal);
+  border:1px solid var(--border-dim);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1rem; position:relative; z-index:1; margin-bottom:2.5rem;
+  overflow:hidden;
+}
+/* Simulated map grid lines */
+.map-placeholder::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(181,114,46,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(181,114,46,.06) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+/* Road lines */
+.map-placeholder::after {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(181,114,46,.12) 2px,transparent 2px),
+    linear-gradient(90deg,rgba(181,114,46,.12) 2px,transparent 2px);
+  background-size:160px 120px;
+  background-position:60px 40px;
+}
+.map-pin-wrap {
+  position:relative; z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:.3rem;
+}
+.map-pin { font-size:2.5rem; animation:mapBounce 2.5s ease-in-out infinite; }
+@keyframes mapBounce {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-8px); }
+}
+.map-pin-label {
+  font-family:var(--ff-ui); font-size:.55rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  background:rgba(9,8,5,.85); color:var(--copper);
+  padding:.35rem .9rem; border:1px solid var(--border);
+}
+.map-address { position:relative; z-index:1; }
+.map-address h3 {
+  font-family:var(--ff-display); font-size:1.6rem;
+  font-weight:300; color:var(--cream); margin-bottom:.5rem;
+}
+.map-address p { color:var(--body-text); line-height:1.8; font-size:.95rem; }
+.map-directions {
+  margin-top:1.5rem;
+  font-family:var(--ff-ui); font-size:.58rem;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--copper-pale);
+  border:1px solid var(--border); padding:.6rem 1.2rem;
+  display:inline-block; transition:background .3s, color .3s;
+  cursor:pointer; background:none;
+}
+.map-directions:hover { background:var(--copper); color:var(--black); border-color:var(--copper); }
+
+/* INFO SIDE */
+.info-side {
+  background:var(--dark); padding:5rem;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.info-side h1 {
+  font-family:var(--ff-display); font-size:clamp(2.4rem,3.5vw,3.5rem);
+  font-weight:300; color:var(--cream); margin-bottom:2.5rem; line-height:1.05;
+}
+.info-side h1 em { font-style:italic; color:var(--copper-pale); }
+
+.contact-details { margin-bottom:3rem; }
+.contact-item {
+  padding:1.5rem 0; border-bottom:1px solid var(--border-dim);
+  display:grid; grid-template-columns:auto 1fr; gap:1.5rem; align-items:start;
+}
+.contact-item:last-child { border-bottom:none; }
+.contact-icon { font-size:1.5rem; margin-top:.1rem; }
+.contact-label {
+  font-family:var(--ff-ui); font-size:.58rem;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--copper); display:block; margin-bottom:.3rem;
+}
+.contact-value {
+  font-family:var(--ff-display); font-size:1.1rem;
+  color:var(--cream-muted); line-height:1.55;
+}
+.contact-value a { color:inherit; transition:color .3s; }
+.contact-value a:hover { color:var(--copper-lt); }
+
+/* INQUIRY FORM */
+.inquiry-section {
+  padding:6rem 5rem; background:var(--charcoal);
+}
+.inquiry-inner {
+  display:grid; grid-template-columns:2fr 3fr; gap:6rem; align-items:start;
+}
+.inquiry-text h2 {
+  font-family:var(--ff-display); font-size:clamp(2rem,3vw,3rem);
+  font-weight:300; color:var(--cream); margin-bottom:1.2rem;
+}
+.inquiry-text h2 em { font-style:italic; color:var(--copper-pale); }
+.inquiry-text p { color:var(--body-text); line-height:1.9; margin-bottom:1.2rem; }
+.inquiry-topics {
+  margin-top:2.5rem; display:flex; flex-direction:column; gap:.8rem;
+}
+.topic-item {
+  display:flex; gap:.8rem; align-items:center;
+  font-size:.9rem; color:var(--dim);
+}
+.topic-item::before { content:'→'; color:var(--copper); }
+
+/* Form */
+.form-group { margin-bottom:1.4rem; }
+.form-group label {
+  display:block;
+  font-family:var(--ff-ui); font-size:.58rem;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--copper); margin-bottom:.55rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%;
+  background:var(--dark);
+  border:1px solid var(--border-dim);
+  color:var(--cream);
+  padding:.9rem 1.15rem;
+  font-family:var(--ff-body); font-size:.98rem;
+  transition:border-color .3s;
+  outline:none; -webkit-appearance:none; appearance:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color:var(--copper); }
+.form-group textarea { resize:vertical; min-height:120px; }
+.form-group select {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b5722e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.5rem;
+}
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-submit { margin-top:1.5rem; }
+.form-submit .btn { width:100%; text-align:center; }
+.form-success {
+  display:none; text-align:center; padding:3rem 1rem;
+}
+.form-success-icon { font-size:3rem; display:block; margin-bottom:1.5rem; }
+.form-success h3 {
+  font-family:var(--ff-display); font-size:1.8rem;
+  font-weight:300; color:var(--cream); margin-bottom:.8rem;
+}
+.form-success p { color:var(--body-text); }
+
+/* PARKING / ACCESSIBILITY */
+.extras {
+  padding:5rem; background:var(--dark);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:3rem;
+}
+.extra-card { padding:2rem; border:1px solid var(--border-dim); }
+.extra-icon { font-size:2rem; margin-bottom:1rem; display:block; }
+.extra-title {
+  font-family:var(--ff-display); font-size:1.2rem;
+  color:var(--cream); margin-bottom:.6rem;
+}
+.extra-desc { font-size:.88rem; color:var(--dim); line-height:1.75; }
+
+@media(max-width:1080px) {
+  .contact-layout { grid-template-columns:1fr; }
+  .map-side { padding:4rem 2.5rem; }
+  .info-side { padding:4rem 2.5rem; }
+  .inquiry-section { padding:5rem 2.5rem; }
+  .inquiry-inner { grid-template-columns:1fr; gap:3rem; }
+  .extras { padding:4rem 2.5rem; grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .map-side,.info-side,.inquiry-section,.extras { padding-left:1.5rem; padding-right:1.5rem; }
+  .form-row { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="index.html">Harbor <span>&</span> Ash</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="bar.html">Bar & Drinks</a></li>
+    <li><a href="private.html">Private Dining</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a class="nav-cta btn" href="reservations.html">Reserve a Table</a>
+  <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="menu.html">Menu</a>
+  <a href="bar.html">Bar & Drinks</a><a href="private.html">Private Dining</a>
+  <a href="reservations.html">Reservations</a><a href="contact.html">Contact</a>
+</div>
+
+<div style="height:76px"></div>
+
+<!-- CONTACT SPLIT -->
+<div class="contact-layout">
+
+  <!-- MAP SIDE -->
+  <div class="map-side">
+    <div class="map-placeholder">
+      <div class="map-pin-wrap">
+        <span class="map-pin">📍</span>
+        <span class="map-pin-label">Harbor & Ash</span>
+      </div>
+    </div>
+    <div class="map-address">
+      <h3>12 Harbor View Drive</h3>
+      <p>Coastal District<br>Waterfront Quarter<br>Open Tuesday–Sunday</p>
+      <button class="map-directions" onclick="window.open('https://maps.google.com','_blank')">Get Directions →</button>
+    </div>
+  </div>
+
+  <!-- INFO SIDE -->
+  <div class="info-side">
+    <span class="eyebrow">Find Us</span>
+    <h1>Location <em>& Contact</em></h1>
+
+    <div class="contact-details">
+      <div class="contact-item reveal">
+        <span class="contact-icon">📞</span>
+        <div>
+          <span class="contact-label">Phone</span>
+          <span class="contact-value"><a href="tel:+15558421190">(555) 842-1190</a></span>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <span class="contact-icon">📧</span>
+        <div>
+          <span class="contact-label">General Inquiries</span>
+          <span class="contact-value"><a href="mailto:hello@harborandash.com">hello@harborandash.com</a></span>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <span class="contact-icon">🕯️</span>
+        <div>
+          <span class="contact-label">Private Dining & Events</span>
+          <span class="contact-value"><a href="mailto:events@harborandash.com">events@harborandash.com</a></span>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <span class="contact-icon">🚚</span>
+        <div>
+          <span class="contact-label">Catering Inquiries</span>
+          <span class="contact-value"><a href="mailto:catering@harborandash.com">catering@harborandash.com</a></span>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <span class="contact-icon">🕐</span>
+        <div>
+          <span class="contact-label">Hours</span>
+          <span class="contact-value">
+            Lunch: Wed–Sun 11:30 am – 3 pm<br>
+            Dinner: Tue–Sun 5 – 10 pm<br>
+            Brunch: Sat–Sun 10 am – 2 pm<br>
+            <span style="color:var(--dim);font-size:.9rem;">Closed Mondays</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <a class="btn btn-fill" href="reservations.html">Reserve a Table</a>
+  </div>
+
+</div>
+
+<!-- EXTRAS -->
+<div class="extras">
+  <div class="extra-card reveal">
+    <span class="extra-icon">🚗</span>
+    <div class="extra-title">Parking</div>
+    <div class="extra-desc">Complimentary valet is available Thursday through Sunday from 5 pm. The Harbor Square public garage is one block east with validated parking for Harbor & Ash guests.</div>
+  </div>
+  <div class="extra-card reveal reveal-delay-1">
+    <span class="extra-icon">♿</span>
+    <div class="extra-title">Accessibility</div>
+    <div class="extra-desc">The restaurant is fully accessible at street level with ramp entry. Accessible restrooms are available on the main floor. Please let us know if we can assist with seating or special accommodations.</div>
+  </div>
+  <div class="extra-card reveal reveal-delay-2">
+    <span class="extra-icon">🐕</span>
+    <div class="extra-title">Dogs & Patio</div>
+    <div class="extra-desc">Well-behaved dogs are welcome on our covered harbor-side patio, available seasonally. The patio seats 30 and is available for walk-in and reservation guests alike.</div>
+  </div>
+</div>
+
+<!-- INQUIRY FORM -->
+<section class="inquiry-section">
+  <div class="inquiry-inner">
+    <div class="inquiry-text">
+      <span class="eyebrow">Send a Message</span>
+      <h2>Get in <em>Touch</em></h2>
+      <div class="rule"></div>
+      <p>Whether you have a question about the menu, want to discuss an event, or are looking to arrange off-site catering — we'd love to hear from you.</p>
+      <p>We respond to all inquiries within one business day.</p>
+      <div class="inquiry-topics">
+        <div class="topic-item">General dining questions</div>
+        <div class="topic-item">Private dining & event planning</div>
+        <div class="topic-item">Off-site catering requests</div>
+        <div class="topic-item">Press & media inquiries</div>
+        <div class="topic-item">Dietary & accessibility needs</div>
+        <div class="topic-item">Gift cards & experiences</div>
+      </div>
+    </div>
+
+    <div>
+      <form id="contactForm" data-validate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cName">Your Name</label>
+            <input type="text" id="cName" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <label for="cEmail">Email</label>
+            <input type="email" id="cEmail" placeholder="you@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cSubject">Subject</label>
+          <select id="cSubject">
+            <option value="" disabled selected>What can we help with?</option>
+            <option>General Inquiry</option>
+            <option>Private Dining</option>
+            <option>Catering Request</option>
+            <option>Reservation Question</option>
+            <option>Media / Press</option>
+            <option>Gift Cards</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" placeholder="Tell us a bit about what you're looking for…" required></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-fill">Send Message</button>
+        </div>
+      </form>
+      <div class="form-success" id="contactSuccess">
+        <span class="form-success-icon">🔥</span>
+        <h3>Message Received</h3>
+        <p>Thank you for reaching out. We'll be in touch within one business day — usually sooner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">Harbor <span>&</span> Ash</span>
+      <p>A modern steak and seafood restaurant centered around open-fire cooking, fresh coastal ingredients, and an elevated dining experience.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="menu.html">Dinner Menu</a></li>
+        <li><a href="bar.html">Bar & Drinks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Experiences</h4>
+      <ul>
+        <li><a href="private.html">Private Dining</a></li>
+        <li><a href="contact.html">Catering</a></li>
+        <li><a href="reservations.html">Reservations</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hours & Location</h4>
+      <p>12 Harbor View Drive<br>Coastal District<br><br>
+        <strong style="color:var(--copper-pale)">Lunch</strong> Wed–Sun 11:30–3<br>
+        <strong style="color:var(--copper-pale)">Dinner</strong> Tue–Sun 5–10<br>
+        <strong style="color:var(--copper-pale)">Brunch</strong> Sat–Sun 10–2
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Harbor & Ash. All rights reserved.</p>
+    <p>hello@harborandash.com · (555) 842-1190</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+  this.querySelectorAll('[required]').forEach(f => {
+    f.style.borderColor = f.value.trim() ? '' : '#c0392b';
+    if (!f.value.trim()) valid = false;
+  });
+  if (valid) {
+    this.style.display = 'none';
+    document.getElementById('contactSuccess').style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
