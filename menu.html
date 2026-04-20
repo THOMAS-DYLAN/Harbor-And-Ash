@@ -4,170 +4,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Menu — Harbor & Ash</title>
-<meta name="description" content="Wood-fired steaks, grilled seafood, oysters, lobster pasta, and seasonal tasting menus at Harbor & Ash.">
+<meta name="description" content="Wood-fired steaks, grilled seafood, oysters, lobster pasta and seasonal tasting menus at Harbor & Ash.">
 <link rel="stylesheet" href="style.css">
 <style>
-/* MENU TABS */
-.menu-tabs {
-  background:var(--dark);
-  border-bottom:1px solid var(--border-dim);
-  padding:0 5rem;
-  display:flex; gap:0; overflow-x:auto;
-  position:sticky; top:76px; z-index:200;
-}
-.menu-tabs::-webkit-scrollbar { height:2px; }
-.menu-tabs::-webkit-scrollbar-thumb { background:var(--copper); }
-.tab-btn {
-  font-family:var(--ff-ui); font-size:.6rem;
-  letter-spacing:.2em; text-transform:uppercase;
-  color:var(--dim); padding:1.2rem 2rem;
-  background:none; border:none;
-  border-bottom:2px solid transparent;
-  cursor:pointer; white-space:nowrap;
-  transition:color .3s, border-color .3s;
-}
-.tab-btn:hover { color:var(--copper-pale); }
-.tab-btn.active { color:var(--copper); border-bottom-color:var(--copper); }
+/* FIX: margin-top pushes tabs below the fixed nav on page load */
+.menu-tabs{background:var(--dark);border-bottom:1px solid var(--border-dim);padding:0 5rem;display:flex;gap:0;overflow-x:auto;position:sticky;top:var(--nav-h);z-index:200;margin-top:var(--nav-h)}
+.menu-tabs::-webkit-scrollbar{height:2px}
+.menu-tabs::-webkit-scrollbar-thumb{background:var(--copper)}
+.tab-btn{font-family:var(--ff-u);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding:1.2rem 2rem;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:color .3s,border-color .3s}
+.tab-btn:hover{color:var(--copper-pale)}
+.tab-btn.active{color:var(--copper);border-bottom-color:var(--copper)}
+.menu-panel{display:none}
+.menu-panel.active{display:block}
 
-/* MENU PANEL */
-.menu-panel { display:none; }
-.menu-panel.active { display:block; }
+/* MENU HERO BANNER — per panel */
+/* Panel hero banner — sits below nav + sticky tabs */
+.panel-banner{width:100%;height:38vh;min-height:260px;overflow:hidden;position:relative}
+.panel-banner img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.panel-banner-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,7,5,.3) 0%,rgba(8,7,5,.75) 100%)}
+.panel-banner-text{position:absolute;bottom:2.5rem;left:5rem}
+.panel-banner-text h2{font-family:var(--ff-d);font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--cream)}
+.panel-banner-text p{font-size:.95rem;color:var(--body-text);margin-top:.4rem;font-style:italic}
 
-.menu-body { padding:5rem; }
-.menu-intro { max-width:600px; margin-bottom:4rem; }
-.menu-intro h2 {
-  font-family:var(--ff-display); font-size:2.2rem;
-  font-weight:300; color:var(--cream); margin-bottom:.6rem;
-}
-.menu-intro p { font-size:1rem; color:var(--dim); font-style:italic; }
+.menu-body{padding:5rem}
+.menu-cat{margin-bottom:4.5rem}
+.cat-title{font-family:var(--ff-u);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--copper);padding-bottom:.9rem;border-bottom:1px solid var(--border-dim);margin-bottom:0}
+.menu-items{list-style:none}
 
-.menu-category { margin-bottom:4.5rem; }
-.cat-title {
-  font-family:var(--ff-ui); font-size:.58rem;
-  letter-spacing:.3em; text-transform:uppercase;
-  color:var(--copper); padding-bottom:.9rem;
-  border-bottom:1px solid var(--border-dim);
-  margin-bottom:0;
-}
-.menu-items { list-style:none; }
-.menu-item {
-  display:grid; grid-template-columns:1fr auto;
-  gap:2rem; align-items:baseline;
-  padding:1.35rem 0;
-  border-bottom:1px solid var(--border-dim);
-  transition:padding-left .3s;
-}
-.menu-item:hover { padding-left:.5rem; }
-.menu-item:last-child { border-bottom:none; }
-.item-name {
-  font-family:var(--ff-display); font-size:1.2rem;
-  color:var(--cream); margin-bottom:.2rem;
-}
-.item-desc {
-  font-size:.88rem; color:var(--dim);
-  font-style:italic; line-height:1.65;
-}
-.item-price {
-  font-family:var(--ff-ui); font-size:.68rem;
-  letter-spacing:.1em; color:var(--copper-pale);
-  white-space:nowrap;
-}
-.menu-note {
-  padding:1.5rem 2rem; margin-top:2rem;
-  border-left:2px solid var(--copper);
-  background:rgba(181,114,46,.05);
-}
-.menu-note p { font-size:.9rem; color:var(--dim); font-style:italic; }
+/* featured dish with photo */
+.featured-dish{display:grid;grid-template-columns:280px 1fr;gap:0;background:var(--charcoal);margin-bottom:1px;transition:background .3s}
+.featured-dish:hover{background:var(--brown)}
+.fd-img{width:280px;height:180px;overflow:hidden;flex-shrink:0}
+.fd-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.featured-dish:hover .fd-img img{transform:scale(1.05)}
+.fd-info{padding:2rem 2.5rem;display:flex;flex-direction:column;justify-content:center}
+.fd-name{font-family:var(--ff-d);font-size:1.35rem;color:var(--cream);margin-bottom:.4rem}
+.fd-desc{font-size:.9rem;color:var(--dim);font-style:italic;line-height:1.7;margin-bottom:.8rem}
+.fd-price{font-family:var(--ff-u);font-size:.65rem;letter-spacing:.12em;color:var(--copper)}
 
-/* TASTING MENU SPECIAL LAYOUT */
-.tasting-courses {
-  display:flex; flex-direction:column; gap:0;
-  counter-reset:course;
-}
-.course {
-  display:grid; grid-template-columns:80px 1fr auto;
-  gap:2rem; align-items:start;
-  padding:2rem 0; border-bottom:1px solid var(--border-dim);
-  counter-increment:course;
-}
-.course:last-child { border-bottom:none; }
-.course-num {
-  font-family:var(--ff-display); font-size:2.5rem; font-weight:300;
-  color:var(--copper); opacity:.3; line-height:1;
-}
-.course-label {
-  font-family:var(--ff-ui); font-size:.56rem;
-  letter-spacing:.22em; text-transform:uppercase;
-  color:var(--copper); display:block; margin-bottom:.3rem;
-}
-.course-name {
-  font-family:var(--ff-display); font-size:1.3rem;
-  color:var(--cream); margin-bottom:.3rem;
-}
-.course-desc { font-size:.88rem; color:var(--dim); font-style:italic; line-height:1.65; }
-.tasting-price {
-  padding:3rem 5rem;
-  background:var(--charcoal);
-  border-top:1px solid var(--border-dim);
-  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem;
-}
-.tasting-price h3 {
-  font-family:var(--ff-display); font-size:1.4rem; color:var(--cream);
-}
-.tasting-price p { font-size:.9rem; color:var(--dim); margin-top:.3rem; }
-.price-options { display:flex; gap:2rem; flex-wrap:wrap; }
-.price-opt {
-  text-align:center;
-  padding:1.5rem 2rem;
-  border:1px solid var(--border);
-  background:var(--dark);
-}
-.price-opt-amt {
-  font-family:var(--ff-display); font-size:2rem; font-weight:300;
-  color:var(--copper-lt); display:block;
-}
-.price-opt-label {
-  font-family:var(--ff-ui); font-size:.55rem;
-  letter-spacing:.18em; text-transform:uppercase;
-  color:var(--dim); margin-top:.2rem; display:block;
-}
+.menu-note{padding:1.5rem 2rem;margin-top:2rem;border-left:2px solid var(--copper);background:rgba(181,113,44,.05)}
+.menu-note p{font-size:.9rem;color:var(--dim);font-style:italic}
 
-/* BRUNCH GRID */
-.brunch-note {
-  background:var(--navy); padding:2.5rem 5rem;
-  display:flex; align-items:center; gap:2rem;
-  border-bottom:1px solid var(--border-dim);
-}
-.brunch-note span { font-size:2rem; }
-.brunch-note p { font-size:.9rem; color:var(--body-text); line-height:1.8; }
-.brunch-note strong { color:var(--copper); font-style:normal; font-weight:400; }
+/* tasting menu */
+.tasting-course{display:grid;grid-template-columns:80px 1fr 300px;gap:0;background:var(--charcoal);margin-bottom:1px;transition:background .3s;overflow:hidden}
+.tasting-course:hover{background:var(--brown)}
+.tc-num-col{padding:2rem 1.5rem;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border-dim)}
+.tc-num{font-family:var(--ff-d);font-size:2.5rem;font-weight:300;color:var(--copper);opacity:.35}
+.tc-info{padding:2rem 2.5rem;display:flex;flex-direction:column;justify-content:center}
+.tc-label{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);display:block;margin-bottom:.3rem}
+.tc-name{font-family:var(--ff-d);font-size:1.25rem;color:var(--cream);margin-bottom:.3rem}
+.tc-desc{font-size:.88rem;color:var(--dim);font-style:italic;line-height:1.65}
+/* FIX: explicit height so tasting course images don't collapse to zero */
+.tc-img{overflow:hidden;min-height:160px}
+.tc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tasting-course:hover .tc-img img{transform:scale(1.05)}
 
-/* RES NUDGE */
-.res-nudge {
-  padding:5rem; text-align:center;
-  background:var(--dark);
-  border-top:1px solid var(--border-dim);
-}
-.res-nudge h3 {
-  font-family:var(--ff-display); font-size:1.8rem; font-weight:300;
-  color:var(--cream); margin-bottom:.8rem;
-}
-.res-nudge p { color:var(--dim); margin-bottom:2rem; }
+.tasting-footer{background:var(--navy);padding:4rem 5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
+.tasting-footer h3{font-family:var(--ff-d);font-size:1.6rem;color:var(--cream)}
+.tasting-footer p{font-size:.88rem;color:var(--dim);margin-top:.3rem}
+.price-options{display:flex;gap:2rem;flex-wrap:wrap}
+.price-opt{text-align:center;padding:1.5rem 2rem;border:1px solid var(--border);background:var(--dark)}
+.price-opt-amt{font-family:var(--ff-d);font-size:2rem;font-weight:300;color:var(--copper-lt);display:block}
+.price-opt-label{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:.2rem;display:block}
 
-@media(max-width:1080px) {
-  .menu-tabs { padding:0 2.5rem; }
-  .menu-body { padding:3rem 2.5rem; }
-  .tasting-price { padding:3rem 2.5rem; }
-  .brunch-note { padding:2rem 2.5rem; }
-  .res-nudge { padding:4rem 2.5rem; }
-  .course { grid-template-columns:60px 1fr auto; gap:1rem; }
+/* brunch note */
+.brunch-banner{width:100%;height:32vh;min-height:220px;overflow:hidden;position:relative}
+.brunch-banner img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.brunch-banner-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,7,5,.35) 0%,rgba(8,7,5,.82) 100%)}
+.brunch-note{position:absolute;bottom:2rem;left:5rem;right:5rem;display:flex;align-items:center;gap:1.5rem}
+.brunch-note p{font-size:.95rem;color:var(--body-text);line-height:1.7}
+.brunch-note strong{color:var(--copper)}
+
+.res-nudge{padding:5rem;text-align:center;background:var(--dark);border-top:1px solid var(--border-dim)}
+.res-nudge h3{font-family:var(--ff-d);font-size:1.8rem;font-weight:300;color:var(--cream);margin-bottom:.8rem}
+.res-nudge p{color:var(--dim);margin-bottom:2rem}
+
+@media(max-width:1080px){
+  .menu-tabs{padding:0 2rem}
+  .menu-body{padding:3rem 2.5rem}
+  .panel-banner-text{left:2.5rem}
+  .featured-dish{grid-template-columns:1fr}
+  .fd-img{width:100%;height:200px}
+  .tasting-course{grid-template-columns:60px 1fr}
+  .tc-img{display:none}
+  .tasting-footer{padding:3rem 2.5rem}
+  .brunch-note{left:2.5rem;right:2.5rem}
+  .res-nudge{padding:4rem 2.5rem}
 }
-@media(max-width:600px) {
-  .menu-tabs { padding:0 1rem; }
-  .menu-body,.tasting-price,.brunch-note,.res-nudge { padding-left:1.5rem; padding-right:1.5rem; }
-  .course { grid-template-columns:1fr; }
-  .course-num { font-size:1.8rem; }
-  .menu-item { grid-template-columns:1fr; gap:.3rem; }
+@media(max-width:600px){
+  .menu-tabs{padding:0 1rem}
+  .menu-body,.tasting-footer,.res-nudge{padding-left:1.5rem;padding-right:1.5rem}
+  .panel-banner-text{left:1.5rem}
+  .brunch-note{left:1.5rem;right:1.5rem}
+  .mi{grid-template-columns:1fr;gap:.3rem}
 }
 </style>
 </head>
@@ -176,36 +105,19 @@
 <nav class="nav" id="nav">
   <a class="nav-logo" href="index.html">Harbor <span>&</span> Ash</a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="menu.html">Menu</a></li>
-    <li><a href="bar.html">Bar & Drinks</a></li>
-    <li><a href="private.html">Private Dining</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="menu.html">Menu</a></li>
+    <li><a href="bar.html">Bar & Drinks</a></li><li><a href="private.html">Private Dining</a></li><li><a href="contact.html">Contact</a></li>
   </ul>
   <a class="nav-cta btn" href="reservations.html">Reserve a Table</a>
   <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="mob-menu" id="mobMenu">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="menu.html">Menu</a>
-  <a href="bar.html">Bar & Drinks</a>
-  <a href="private.html">Private Dining</a>
-  <a href="reservations.html">Reservations</a>
-  <a href="contact.html">Contact</a>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="menu.html">Menu</a>
+  <a href="bar.html">Bar & Drinks</a><a href="private.html">Private Dining</a>
+  <a href="reservations.html">Reservations</a><a href="contact.html">Contact</a>
 </div>
 
-<div style="height:76px"></div>
-<div class="page-header">
-  <div class="page-header-bg fire"></div>
-  <div class="page-header-glow"></div>
-  <div class="page-header-content">
-    <span class="eyebrow">Open-Fire Cooking</span>
-    <h1>The <em>Menu</em></h1>
-    <p>Every dish is shaped by the hearth — cherry, oak, and applewood lending depth and character to the finest coastal ingredients.</p>
-  </div>
-</div>
+
 
 <!-- TABS -->
 <div class="menu-tabs" id="menuTabs">
@@ -215,341 +127,190 @@
   <button class="tab-btn" data-panel="sides">Sides & Extras</button>
 </div>
 
-<!-- DINNER PANEL -->
+<!-- DINNER -->
 <div class="menu-panel active" id="panel-dinner">
+  <div class="panel-banner">
+    <img src="https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Wood-fired steak on grill" loading="eager">
+    <div class="panel-banner-overlay"></div>
+    <div class="panel-banner-text">
+      <h2>Dinner Menu</h2>
+      <p>Open-fire cooking, coastal ingredients, Tuesday–Sunday from 5 pm</p>
+    </div>
+  </div>
   <div class="menu-body">
-
-    <div class="menu-category reveal">
+    <div class="menu-cat reveal">
       <div class="cat-title">To Begin</div>
+      <div class="featured-dish">
+        <div class="fd-img"><img src="https://images.unsplash.com/photo-1565680018434-b8775531e6d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=560&q=80" alt="Fresh oysters on ice" loading="lazy"></div>
+        <div class="fd-info"><div class="fd-name">East Coast Oysters</div><div class="fd-desc">Raw or wood-roasted · rotating regional selection · house mignonette, cocktail sauce, lemon</div><div class="fd-price">$4 each · $22 half-doz · $40 dozen</div></div>
+      </div>
+      <div class="featured-dish">
+        <div class="fd-img"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?ixlib=rb-4.0.3&auto=format&fit=crop&w=560&q=80" alt="Burrata with leeks" loading="lazy"></div>
+        <div class="fd-info"><div class="fd-name">Charred Leek & Burrata</div><div class="fd-desc">Wood-fired leeks, hand-torn burrata, smoked almonds, herb oil, sea salt</div><div class="fd-price">$24</div></div>
+      </div>
       <ul class="menu-items">
-        <li class="menu-item">
-          <div><div class="item-name">East Coast Oysters</div><div class="item-desc">Raw or wood-roasted · rotating regional selection · house mignonette, cocktail sauce, lemon</div></div>
-          <div class="item-price">$4 each · $22 half-doz · $40 dozen</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Charred Leek & Burrata</div><div class="item-desc">Wood-fired leeks, hand-torn burrata, smoked almonds, herb oil, sea salt</div></div>
-          <div class="item-price">$24</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Ember Shrimp Skewers</div><div class="item-desc">Tiger prawns, smoked paprika, charred lemon, house chimichurri</div></div>
-          <div class="item-price">$32</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Ash-Baked Crab Dip</div><div class="item-desc">Blue crab, aged gruyère, charred jalapeño, sourdough crackers</div></div>
-          <div class="item-price">$28</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Smoked Salmon Crudo</div><div class="item-desc">Day-boat salmon, cucumber, dill oil, finger lime, rice crisp</div></div>
-          <div class="item-price">$26</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Fire-Roasted Bone Marrow</div><div class="item-desc">Split marrow bones, chimichurri, pickled shallot, grilled bread</div></div>
-          <div class="item-price">$22</div>
-        </li>
+        <li class="mi"><div><div class="mi-name">Ember Shrimp Skewers</div><div class="mi-desc">Tiger prawns, smoked paprika, charred lemon, house chimichurri</div></div><div class="mi-price">$32</div></li>
+        <li class="mi"><div><div class="mi-name">Ash-Baked Crab Dip</div><div class="mi-desc">Blue crab, aged gruyère, charred jalapeño, sourdough crackers</div></div><div class="mi-price">$28</div></li>
+        <li class="mi"><div><div class="mi-name">Smoked Salmon Crudo</div><div class="mi-desc">Day-boat salmon, cucumber, dill oil, finger lime, rice crisp</div></div><div class="mi-price">$26</div></li>
+        <li class="mi"><div><div class="mi-name">Fire-Roasted Bone Marrow</div><div class="mi-desc">Split marrow bones, chimichurri, pickled shallot, grilled bread</div></div><div class="mi-price">$22</div></li>
       </ul>
     </div>
 
-    <div class="menu-category reveal">
+    <div class="menu-cat reveal">
       <div class="cat-title">From the Hearth — Seafood</div>
+      <div class="featured-dish">
+        <div class="fd-img"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=560&q=80" alt="Grilled salmon fillet" loading="lazy"></div>
+        <div class="fd-info"><div class="fd-name">Grilled King Salmon</div><div class="fd-desc">Cedar-plank roasted, charred leek purée, dill crème fraîche, crispy capers, lemon</div><div class="fd-price">$46</div></div>
+      </div>
+      <div class="featured-dish">
+        <div class="fd-img"><img src="https://images.unsplash.com/photo-1619221882226-b8d9e8b8d9c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=560&q=80" alt="Lobster pasta" loading="lazy"></div>
+        <div class="fd-info"><div class="fd-name">Lobster Tagliolini</div><div class="fd-desc">Cold-water lobster, saffron butter, Calabrian chili, toasted breadcrumbs, tarragon</div><div class="fd-price">$58</div></div>
+      </div>
       <ul class="menu-items">
-        <li class="menu-item">
-          <div><div class="item-name">Grilled King Salmon</div><div class="item-desc">Cedar-plank roasted, charred leek purée, dill crème fraîche, crispy capers, lemon</div></div>
-          <div class="item-price">$46</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Whole Grilled Sea Bass</div><div class="item-desc">Wood-fired, salsa verde, roasted tomatoes, olives, charred flatbread — serves two</div></div>
-          <div class="item-price">$68</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Lobster Tagliolini</div><div class="item-desc">Cold-water lobster, saffron butter, Calabrian chili, toasted breadcrumbs, tarragon</div></div>
-          <div class="item-price">$58</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Wood-Fired Halibut</div><div class="item-desc">Roasted cauliflower, brown butter, capers, golden raisin, toasted pine nut</div></div>
-          <div class="item-price">$52</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Seared Scallops</div><div class="item-desc">Dry-boat scallops, corn pudding, bacon lardons, charred corn, herb oil</div></div>
-          <div class="item-price">$48</div>
-        </li>
+        <li class="mi"><div><div class="mi-name">Whole Grilled Sea Bass</div><div class="mi-desc">Wood-fired, salsa verde, roasted tomatoes, olives, charred flatbread — serves two</div></div><div class="mi-price">$68</div></li>
+        <li class="mi"><div><div class="mi-name">Wood-Fired Halibut</div><div class="mi-desc">Roasted cauliflower, brown butter, capers, golden raisin, toasted pine nut</div></div><div class="mi-price">$52</div></li>
+        <li class="mi"><div><div class="mi-name">Seared Scallops</div><div class="mi-desc">Dry-boat scallops, corn pudding, bacon lardons, charred corn, herb oil</div></div><div class="mi-price">$48</div></li>
       </ul>
     </div>
 
-    <div class="menu-category reveal">
+    <div class="menu-cat reveal">
       <div class="cat-title">From the Hearth — Steaks</div>
-      <ul class="menu-items">
-        <li class="menu-item">
-          <div><div class="item-name">40-Day Dry-Aged Ribeye</div><div class="item-desc">14 oz bone-in · bone marrow butter, roasted garlic jus, watercress</div></div>
-          <div class="item-price">Market Price</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Strip Loin</div><div class="item-desc">12 oz USDA Prime · herb butter, black pepper sauce, charred scallion</div></div>
-          <div class="item-price">$68</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Filet Mignon</div><div class="item-desc">8 oz center-cut · truffle jus, wild mushroom ragù, potato galette</div></div>
-          <div class="item-price">$72</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Tomahawk for Two</div><div class="item-desc">32–36 oz cowboy cut, dry-aged 45 days · carved tableside · with three sauces</div></div>
-          <div class="item-price">$145</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Hanger Steak</div><div class="item-desc">Chimichurri, pickled red onion, crispy shallots, frites</div></div>
-          <div class="item-price">$44</div>
-        </li>
-      </ul>
-      <div class="menu-note">
-        <p>All steaks are cooked over our open hardwood hearth. Sauces: béarnaise, peppercorn, red wine jus, or chimichurri — $4 each. Ask your server about current dry-age selection.</p>
+      <div class="featured-dish">
+        <div class="fd-img"><img src="https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&auto=format&fit=crop&w=560&q=80" alt="Premium dry-aged ribeye steak" loading="lazy"></div>
+        <div class="fd-info"><div class="fd-name">40-Day Dry-Aged Ribeye</div><div class="fd-desc">14 oz bone-in · bone marrow butter, roasted garlic jus, watercress</div><div class="fd-price">Market Price</div></div>
       </div>
-    </div>
-
-    <div class="menu-category reveal">
-      <div class="cat-title">From the Garden</div>
       <ul class="menu-items">
-        <li class="menu-item">
-          <div><div class="item-name">Charred Broccolini</div><div class="item-desc">Lemon, toasted almonds, aged pecorino, chili flake</div></div>
-          <div class="item-price">$18</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Fire-Roasted Root Vegetables</div><div class="item-desc">Seasonal roots, harissa honey, labneh, fresh herbs, pomegranate</div></div>
-          <div class="item-price">$20</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Smoked Beet Salad</div><div class="item-desc">Golden and red beets, whipped goat cheese, candied walnut, sherry vinaigrette</div></div>
-          <div class="item-price">$22</div>
-        </li>
+        <li class="mi"><div><div class="mi-name">Strip Loin</div><div class="mi-desc">12 oz USDA Prime · herb butter, black pepper sauce, charred scallion</div></div><div class="mi-price">$68</div></li>
+        <li class="mi"><div><div class="mi-name">Filet Mignon</div><div class="mi-desc">8 oz center-cut · truffle jus, wild mushroom ragù, potato galette</div></div><div class="mi-price">$72</div></li>
+        <li class="mi"><div><div class="mi-name">Tomahawk for Two</div><div class="mi-desc">32–36 oz cowboy cut, dry-aged 45 days · carved tableside · with three sauces</div></div><div class="mi-price">$145</div></li>
+        <li class="mi"><div><div class="mi-name">Hanger Steak</div><div class="mi-desc">Chimichurri, pickled red onion, crispy shallots, frites</div></div><div class="mi-price">$44</div></li>
       </ul>
+      <div class="menu-note"><p>All steaks cooked over our open hardwood hearth. Sauces: béarnaise, peppercorn, red wine jus, or chimichurri — $4 each.</p></div>
     </div>
-
   </div>
 </div>
 
-<!-- TASTING MENU PANEL -->
+<!-- TASTING MENU -->
 <div class="menu-panel" id="panel-tasting">
-  <div class="menu-body">
-    <div class="menu-intro reveal">
-      <span class="eyebrow">Seasonal Tasting Menu</span>
+  <div class="panel-banner">
+    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Elegant tasting menu course" loading="lazy">
+    <div class="panel-banner-overlay"></div>
+    <div class="panel-banner-text">
       <h2>The Chef's Table</h2>
-      <p>A five-course journey through the current season — available Tuesday through Saturday evenings. Wine pairings curated by our sommelier. Reserve in advance; 48-hour notice preferred.</p>
-    </div>
-
-    <div class="tasting-courses reveal">
-      <div class="course">
-        <span class="course-num">01</span>
-        <div>
-          <span class="course-label">Amuse-Bouche</span>
-          <div class="course-name">Oyster & Sea</div>
-          <div class="course-desc">A single wood-roasted oyster with compressed cucumber, finger lime, and dashi foam. A one-bite greeting from the harbor.</div>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-num">02</span>
-        <div>
-          <span class="course-label">First Course</span>
-          <div class="course-name">Smoke & Salt</div>
-          <div class="course-desc">Day-boat crudo of the day, smoked over applewood, with pickled seasonal vegetables, herb oil, and sea salt.</div>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-num">03</span>
-        <div>
-          <span class="course-label">Second Course</span>
-          <div class="course-name">The Garden in Ember</div>
-          <div class="course-desc">Seasonal vegetables from the farm, roasted whole in the hearth, with labneh, charred herb oil, and aged cheese.</div>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-num">04</span>
-        <div>
-          <span class="course-label">Main Course</span>
-          <div class="course-name">Fire & Shore</div>
-          <div class="course-desc">Choice of the chef's featured steak or the whole fish of the day — both prepared over the open hearth. Served with a seasonal accompaniment.</div>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-num">05</span>
-        <div>
-          <span class="course-label">Dessert</span>
-          <div class="course-name">Ash & Honey</div>
-          <div class="course-desc">A changing dessert built around fire, caramel, and seasonal fruit — finished with an ash-dusted chocolate or a charred citrus sorbet.</div>
-        </div>
-      </div>
+      <p>A five-course seasonal journey — Tuesday through Saturday evenings</p>
     </div>
   </div>
 
-  <div class="tasting-price">
-    <div>
-      <h3>Five-Course Tasting Menu</h3>
-      <p>Dietary restrictions and allergies accommodated with advance notice.</p>
-    </div>
+  <div class="tasting-course">
+    <div class="tc-num-col"><span class="tc-num">01</span></div>
+    <div class="tc-info"><span class="tc-label">Amuse-Bouche</span><div class="tc-name">Oyster & Sea</div><div class="tc-desc">A single wood-roasted oyster with compressed cucumber, finger lime, and dashi foam.</div></div>
+    <div class="tc-img"><img src="https://images.unsplash.com/photo-1565680018434-b8775531e6d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Oyster amuse bouche" loading="lazy"></div>
+  </div>
+  <div class="tasting-course">
+    <div class="tc-num-col"><span class="tc-num">02</span></div>
+    <div class="tc-info"><span class="tc-label">First Course</span><div class="tc-name">Smoke & Salt</div><div class="tc-desc">Day-boat crudo smoked over applewood with pickled seasonal vegetables, herb oil, sea salt.</div></div>
+    <div class="tc-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Crudo first course" loading="lazy"></div>
+  </div>
+  <div class="tasting-course">
+    <div class="tc-num-col"><span class="tc-num">03</span></div>
+    <div class="tc-info"><span class="tc-label">Second Course</span><div class="tc-name">The Garden in Ember</div><div class="tc-desc">Seasonal vegetables roasted whole in the hearth with labneh, charred herb oil, and aged cheese.</div></div>
+    <div class="tc-img"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Roasted vegetables course" loading="lazy"></div>
+  </div>
+  <div class="tasting-course">
+    <div class="tc-num-col"><span class="tc-num">04</span></div>
+    <div class="tc-info"><span class="tc-label">Main Course</span><div class="tc-name">Fire & Shore</div><div class="tc-desc">Chef's featured steak or the whole fish of the day — both over the open hearth with a seasonal accompaniment.</div></div>
+    <div class="tc-img"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Main course over fire" loading="lazy"></div>
+  </div>
+  <div class="tasting-course">
+    <div class="tc-num-col"><span class="tc-num">05</span></div>
+    <div class="tc-info"><span class="tc-label">Dessert</span><div class="tc-name">Ash & Honey</div><div class="tc-desc">A changing dessert built around fire, caramel, and seasonal fruit — ash-dusted chocolate or charred citrus sorbet.</div></div>
+    <div class="tc-img"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Elegant dessert" loading="lazy"></div>
+  </div>
+
+  <div class="tasting-footer">
+    <div><h3>Five-Course Tasting Menu</h3><p>Dietary restrictions accommodated with advance notice · Minimum 2 guests</p></div>
     <div class="price-options">
-      <div class="price-opt">
-        <span class="price-opt-amt">$145</span>
-        <span class="price-opt-label">Per Guest</span>
-      </div>
-      <div class="price-opt">
-        <span class="price-opt-amt">$195</span>
-        <span class="price-opt-label">With Wine Pairing</span>
-      </div>
+      <div class="price-opt"><span class="price-opt-amt">$145</span><span class="price-opt-label">Per Guest</span></div>
+      <div class="price-opt"><span class="price-opt-amt">$195</span><span class="price-opt-label">With Wine Pairing</span></div>
     </div>
   </div>
-
-  <div class="res-nudge">
-    <h3>Reserve the Chef's Table</h3>
-    <p>The tasting menu requires a minimum of 2 guests and advance reservation. Contact us to book.</p>
-    <a class="btn btn-fill" href="reservations.html">Reserve a Table</a>
-  </div>
+  <div class="res-nudge"><h3>Reserve the Chef's Table</h3><p>The tasting menu requires a minimum of 2 guests and advance reservation.</p><a class="btn btn-fill" href="reservations.html">Reserve a Table</a></div>
 </div>
 
-<!-- BRUNCH PANEL -->
+<!-- BRUNCH -->
 <div class="menu-panel" id="panel-brunch">
-  <div class="brunch-note">
-    <span>☀️</span>
-    <p><strong>Weekend Brunch — Saturday & Sunday, 10 am to 2 pm.</strong> The Harbor & Ash brunch menu brings our fire-forward philosophy to the morning table. Cocktails, coffee, and coastal classics — unhurried and warm.</p>
+  <div class="brunch-banner">
+    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Weekend brunch spread" loading="lazy">
+    <div class="brunch-banner-overlay"></div>
+    <div class="brunch-note"><p><strong>Weekend Brunch — Saturday & Sunday, 10 am to 2 pm.</strong> Fire-forward philosophy meets the morning table. Cocktails, coffee, and coastal classics — unhurried and warm.</p></div>
   </div>
   <div class="menu-body">
-
-    <div class="menu-category reveal">
+    <div class="menu-cat reveal">
       <div class="cat-title">To Start</div>
       <ul class="menu-items">
-        <li class="menu-item">
-          <div><div class="item-name">Oysters on the Half Shell</div><div class="item-desc">Regional selection · mignonette, hot sauce, lemon</div></div>
-          <div class="item-price">$4 each</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Smoked Salmon Toast</div><div class="item-desc">House-cured salmon, crème fraîche, everything seasoning, dill, cucumber, capers</div></div>
-          <div class="item-price">$22</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Charred Grapefruit</div><div class="item-desc">Fire-split grapefruit, thyme honey, fleur de sel, mint</div></div>
-          <div class="item-price">$10</div>
-        </li>
+        <li class="mi"><div><div class="mi-name">Oysters on the Half Shell</div><div class="mi-desc">Regional selection · mignonette, hot sauce, lemon</div></div><div class="mi-price">$4 each</div></li>
+        <li class="mi"><div><div class="mi-name">Smoked Salmon Toast</div><div class="mi-desc">House-cured salmon, crème fraîche, everything seasoning, dill, cucumber, capers</div></div><div class="mi-price">$22</div></li>
+        <li class="mi"><div><div class="mi-name">Charred Grapefruit</div><div class="mi-desc">Fire-split grapefruit, thyme honey, fleur de sel, mint</div></div><div class="mi-price">$10</div></li>
       </ul>
     </div>
-
-    <div class="menu-category reveal">
+    <div class="menu-cat reveal">
       <div class="cat-title">Brunch Mains</div>
+      <div class="featured-dish">
+        <div class="fd-img"><img src="https://images.unsplash.com/photo-1608039858788-667850f129b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=560&q=80" alt="Eggs benedict with lobster" loading="lazy"></div>
+        <div class="fd-info"><div class="fd-name">Lobster Eggs Benedict</div><div class="fd-desc">Poached eggs, cold-water lobster, Old Bay hollandaise, toasted brioche, chives</div><div class="fd-price">$42</div></div>
+      </div>
       <ul class="menu-items">
-        <li class="menu-item">
-          <div><div class="item-name">Lobster Eggs Benedict</div><div class="item-desc">Poached eggs, cold-water lobster, Old Bay hollandaise, toasted brioche, chives</div></div>
-          <div class="item-price">$42</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Hearth Frittata</div><div class="item-desc">Seasonal vegetables, goat cheese, fresh herbs, dressed greens — cooked fireside in a cast iron</div></div>
-          <div class="item-price">$28</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Steak & Eggs</div><div class="item-desc">6 oz hanger steak, two eggs your way, roasted potatoes, chimichurri</div></div>
-          <div class="item-price">$38</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Ash Pancakes</div><div class="item-desc">Buttermilk, charred butter, seasonal compote, maple — finished on the hearth</div></div>
-          <div class="item-price">$22</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Grilled Salmon Plate</div><div class="item-desc">Cedar-plank salmon, poached egg, lemon herb salad, charred toast</div></div>
-          <div class="item-price">$36</div>
-        </li>
+        <li class="mi"><div><div class="mi-name">Hearth Frittata</div><div class="mi-desc">Seasonal vegetables, goat cheese, fresh herbs, dressed greens — cooked fireside in a cast iron</div></div><div class="mi-price">$28</div></li>
+        <li class="mi"><div><div class="mi-name">Steak & Eggs</div><div class="mi-desc">6 oz hanger steak, two eggs your way, roasted potatoes, chimichurri</div></div><div class="mi-price">$38</div></li>
+        <li class="mi"><div><div class="mi-name">Ash Pancakes</div><div class="mi-desc">Buttermilk, charred butter, seasonal compote, maple — finished on the hearth</div></div><div class="mi-price">$22</div></li>
+        <li class="mi"><div><div class="mi-name">Grilled Salmon Plate</div><div class="mi-desc">Cedar-plank salmon, poached egg, lemon herb salad, charred toast</div></div><div class="mi-price">$36</div></li>
       </ul>
     </div>
-
   </div>
 </div>
 
-<!-- SIDES PANEL -->
+<!-- SIDES -->
 <div class="menu-panel" id="panel-sides">
+  <div class="panel-banner">
+    <img src="https://images.unsplash.com/photo-1518013431117-eb1465fa5752?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Roasted seasonal vegetables" loading="lazy">
+    <div class="panel-banner-overlay"></div>
+    <div class="panel-banner-text"><h2>Sides & Extras</h2><p>Add to any main — or build a table of sharing plates</p></div>
+  </div>
   <div class="menu-body">
-
-    <div class="menu-category reveal">
+    <div class="menu-cat reveal">
       <div class="cat-title">Sides</div>
       <ul class="menu-items">
-        <li class="menu-item">
-          <div><div class="item-name">Truffle Frites</div><div class="item-desc">Hand-cut, twice-fried, black truffle oil, parmesan, herbs</div></div>
-          <div class="item-price">$16</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Creamed Spinach</div><div class="item-desc">Wilted spinach, cream, garlic, aged gruyère</div></div>
-          <div class="item-price">$14</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Wood-Fired Mushrooms</div><div class="item-desc">Oyster, shiitake, and porcini · garlic butter, thyme</div></div>
-          <div class="item-price">$16</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Potato Galette</div><div class="item-desc">Thinly sliced, duck fat, herbs, gruyère crust</div></div>
-          <div class="item-price">$14</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Charred Asparagus</div><div class="item-desc">Lemon, pecorino, soft-boiled egg, smoked almonds</div></div>
-          <div class="item-price">$16</div>
-        </li>
-        <li class="menu-item">
-          <div><div class="item-name">Harbor Mac & Cheese</div><div class="item-desc">Aged cheddar, gruyère, toasted breadcrumbs — a generous portion</div></div>
-          <div class="item-price">$18</div>
-        </li>
+        <li class="mi"><div><div class="mi-name">Truffle Frites</div><div class="mi-desc">Hand-cut, twice-fried, black truffle oil, parmesan, herbs</div></div><div class="mi-price">$16</div></li>
+        <li class="mi"><div><div class="mi-name">Creamed Spinach</div><div class="mi-desc">Wilted spinach, cream, garlic, aged gruyère</div></div><div class="mi-price">$14</div></li>
+        <li class="mi"><div><div class="mi-name">Wood-Fired Mushrooms</div><div class="mi-desc">Oyster, shiitake, and porcini · garlic butter, thyme</div></div><div class="mi-price">$16</div></li>
+        <li class="mi"><div><div class="mi-name">Potato Galette</div><div class="mi-desc">Thinly sliced, duck fat, herbs, gruyère crust</div></div><div class="mi-price">$14</div></li>
+        <li class="mi"><div><div class="mi-name">Charred Asparagus</div><div class="mi-desc">Lemon, pecorino, soft-boiled egg, smoked almonds</div></div><div class="mi-price">$16</div></li>
+        <li class="mi"><div><div class="mi-name">Harbor Mac & Cheese</div><div class="mi-desc">Aged cheddar, gruyère, toasted breadcrumbs — a generous portion</div></div><div class="mi-price">$18</div></li>
       </ul>
     </div>
-
-    <div class="menu-category reveal">
+    <div class="menu-cat reveal">
       <div class="cat-title">Steak Sauces</div>
       <ul class="menu-items">
-        <li class="menu-item"><div><div class="item-name">Béarnaise</div></div><div class="item-price">$4</div></li>
-        <li class="menu-item"><div><div class="item-name">Green Peppercorn</div></div><div class="item-price">$4</div></li>
-        <li class="menu-item"><div><div class="item-name">Red Wine Jus</div></div><div class="item-price">$4</div></li>
-        <li class="menu-item"><div><div class="item-name">House Chimichurri</div></div><div class="item-price">$4</div></li>
-        <li class="menu-item"><div><div class="item-name">Bone Marrow Butter</div></div><div class="item-price">$6</div></li>
+        <li class="mi"><div><div class="mi-name">Béarnaise</div></div><div class="mi-price">$4</div></li>
+        <li class="mi"><div><div class="mi-name">Green Peppercorn</div></div><div class="mi-price">$4</div></li>
+        <li class="mi"><div><div class="mi-name">Red Wine Jus</div></div><div class="mi-price">$4</div></li>
+        <li class="mi"><div><div class="mi-name">House Chimichurri</div></div><div class="mi-price">$4</div></li>
+        <li class="mi"><div><div class="mi-name">Bone Marrow Butter</div></div><div class="mi-price">$6</div></li>
       </ul>
     </div>
-
   </div>
 </div>
 
-<!-- RES NUDGE -->
-<div class="res-nudge">
-  <h3>Ready to Dine?</h3>
-  <p>Reservations are recommended. Walk-ins welcome at the bar.</p>
-  <a class="btn btn-fill" href="reservations.html">Reserve a Table</a>
-</div>
+<div class="res-nudge"><h3>Ready to Dine?</h3><p>Reservations recommended. Walk-ins welcome at the bar.</p><a class="btn btn-fill" href="reservations.html">Reserve a Table</a></div>
 
-<!-- FOOTER -->
 <footer class="footer">
   <div class="footer-grid">
-    <div class="footer-brand">
-      <span class="footer-logo">Harbor <span>&</span> Ash</span>
-      <p>A modern steak and seafood restaurant centered around open-fire cooking, fresh coastal ingredients, and an elevated dining experience.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Explore</h4>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">Our Story</a></li>
-        <li><a href="menu.html">Dinner Menu</a></li>
-        <li><a href="bar.html">Bar & Drinks</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Experiences</h4>
-      <ul>
-        <li><a href="private.html">Private Dining</a></li>
-        <li><a href="contact.html">Catering</a></li>
-        <li><a href="reservations.html">Reservations</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Hours</h4>
-      <p>
-        <strong style="color:var(--copper-pale)">Lunch</strong> Wed–Sun 11:30–3<br>
-        <strong style="color:var(--copper-pale)">Dinner</strong> Tue–Sun 5–10<br>
-        <strong style="color:var(--copper-pale)">Brunch</strong> Sat–Sun 10–2
-      </p>
-    </div>
+    <div class="footer-brand"><span class="footer-logo">Harbor <span>&</span> Ash</span><p>A modern steak and seafood restaurant centered around open-fire cooking, fresh coastal ingredients, and an elevated dining experience.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Dinner Menu</a></li><li><a href="bar.html">Bar & Drinks</a></li></ul></div>
+    <div class="footer-col"><h4>Experiences</h4><ul><li><a href="private.html">Private Dining</a></li><li><a href="contact.html">Catering</a></li><li><a href="reservations.html">Reservations</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Hours</h4><p><strong style="color:var(--copper-pale)">Lunch</strong> Wed–Sun 11:30–3<br><strong style="color:var(--copper-pale)">Dinner</strong> Tue–Sun 5–10<br><strong style="color:var(--copper-pale)">Brunch</strong> Sat–Sun 10–2</p></div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2024 Harbor & Ash. All rights reserved.</p>
-    <p>Menu changes seasonally · Consuming raw items may increase risk of foodborne illness</p>
-  </div>
+  <div class="footer-bottom"><p>© 2024 Harbor & Ash. All rights reserved.</p><p>Menu changes seasonally · Consuming raw items may increase risk of foodborne illness</p></div>
 </footer>
 
 <script src="main.js"></script>
@@ -561,11 +322,7 @@ tabs.forEach(btn => {
     document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
-    // re-trigger reveals
-    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.9) el.classList.add('visible');
-    });
+    window.scrollTo({top: parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')), behavior:'smooth'});
   });
 });
 </script>

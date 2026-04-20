@@ -7,201 +7,98 @@
 <meta name="description" content="The story behind Harbor & Ash — fire, sea, and a shared table. Meet our chef and learn our philosophy.">
 <link rel="stylesheet" href="style.css">
 <style>
-/* ── STORY ── */
-.story-section {
-  padding:7rem 5rem;
-  display:grid; grid-template-columns:1fr 1fr; gap:7rem;
-  align-items:center;
-}
-.story-section.flip { direction:rtl; }
-.story-section.flip > * { direction:ltr; }
-.story-section:nth-child(even) { background:var(--dark); }
-.story-visual {
-  width:100%; aspect-ratio:3/4; overflow:hidden;
-  background:linear-gradient(145deg,#1c0e04,#0b1a2c,#261306);
-  display:flex; align-items:center; justify-content:center;
-  font-size:7rem; position:relative;
-}
-.story-visual::after {
-  content:''; position:absolute; inset:0;
-  background:radial-gradient(ellipse at 50% 60%, rgba(181,114,46,.1) 0%, transparent 60%);
-}
-.story-text h2 {
-  font-family:var(--ff-display);
-  font-size:clamp(2rem,3.5vw,3.2rem);
-  font-weight:300; line-height:1.08;
-  color:var(--cream); margin-bottom:1.5rem;
-}
-.story-text h2 em { font-style:italic; color:var(--copper-pale); }
-.story-text p {
-  color:var(--body-text); line-height:1.9; font-size:1.05rem;
-  margin-bottom:1.2rem;
-}
+/* STORY SECTIONS */
+.story{padding:8rem 5rem;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center}
+/* FIX: use order instead of direction:rtl which breaks text alignment */
+.story.flip .story-img{order:2}
+.story.flip .story-text{order:1}
+.story:nth-child(even){background:var(--dark)}
+.story-img{width:100%;aspect-ratio:3/4;overflow:hidden;position:relative}
+/* FIX: explicit cover since global img rule no longer sets these */
+.story-img img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.story-img:hover img{transform:scale(1.04)}
+.story-text h2{font-family:var(--ff-d);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;line-height:1.08;color:var(--cream);margin-bottom:1.5rem}
+.story-text h2 em{font-style:italic;color:var(--copper-pale)}
+.story-text p{color:var(--body-text);line-height:1.9;font-size:1.05rem;margin-bottom:1.2rem}
 
 /* PHILOSOPHY */
-.philosophy {
-  padding:7rem 5rem; background:var(--navy);
-  text-align:center; position:relative; overflow:hidden;
-}
-.philosophy::before {
-  content:'';
-  position:absolute; inset:0;
-  background:radial-gradient(ellipse at 50% 50%, rgba(181,114,46,.08) 0%, transparent 68%);
-}
-.philosophy blockquote {
-  font-family:var(--ff-display);
-  font-size:clamp(1.8rem,3.5vw,3rem);
-  font-weight:300; font-style:italic;
-  color:var(--cream-muted); max-width:800px;
-  margin:1.5rem auto 0; line-height:1.35;
-  position:relative; z-index:1;
-}
+.philosophy{padding:7rem 5rem;background:var(--navy);text-align:center;position:relative;overflow:hidden}
+.philosophy::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(181,113,44,.08) 0%,transparent 68%)}
+.philosophy blockquote{font-family:var(--ff-d);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:300;font-style:italic;color:var(--cream-muted);max-width:800px;margin:1.5rem auto 0;line-height:1.35;position:relative;z-index:1}
 
 /* PILLARS */
-.pillars { padding:7rem 5rem; background:var(--charcoal); }
-.pillars-grid {
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:1px; background:var(--border-dim); margin-top:4rem;
-}
-.pillar {
-  background:var(--charcoal); padding:3rem 2.5rem;
-  border-top:2px solid transparent;
-  transition:border-color .35s, background .35s;
-}
-.pillar:hover { background:var(--brown); border-top-color:var(--copper); }
-.pillar-num {
-  font-family:var(--ff-display); font-size:3.5rem; font-weight:300;
-  color:var(--copper); opacity:.35; display:block;
-  line-height:1; margin-bottom:1.2rem;
-}
-.pillar-name {
-  font-family:var(--ff-display); font-size:1.4rem;
-  color:var(--cream); margin-bottom:.8rem;
-}
-.pillar-desc { font-size:.9rem; color:var(--dim); line-height:1.8; }
+.pillars{padding:7rem 5rem;background:var(--charcoal)}
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-dim);margin-top:4rem}
+.pillar{background:var(--charcoal);overflow:hidden;transition:background .35s}
+.pillar:hover{background:var(--brown)}
+.pillar-img{width:100%;aspect-ratio:16/9;overflow:hidden}
+/* FIX: explicit cover */
+.pillar-img img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.pillar:hover .pillar-img img{transform:scale(1.06)}
+.pillar-body{padding:2.2rem 2rem;border-top:2px solid transparent;transition:border-color .35s}
+.pillar:hover .pillar-body{border-top-color:var(--copper)}
+.pillar-num{font-family:var(--ff-d);font-size:3rem;font-weight:300;color:var(--copper);opacity:.3;display:block;line-height:1;margin-bottom:.8rem}
+.pillar-name{font-family:var(--ff-d);font-size:1.35rem;color:var(--cream);margin-bottom:.7rem}
+.pillar-desc{font-size:.9rem;color:var(--dim);line-height:1.8}
 
 /* CHEF */
-.chef-section {
-  padding:8rem 5rem; background:var(--dark);
-  display:grid; grid-template-columns:2fr 3fr; gap:6rem;
-  align-items:center;
-}
-.chef-card {
-  position:relative;
-}
-.chef-portrait {
-  width:100%; aspect-ratio:3/4;
-  background:linear-gradient(145deg,#1e1006,#0b1829,#2a1306);
-  display:flex; align-items:center; justify-content:center;
-  font-size:8rem; overflow:hidden; position:relative;
-}
-.chef-portrait::before {
-  content:'';
-  position:absolute; inset:0;
-  background:radial-gradient(ellipse at 50% 60%, rgba(255,100,20,.1) 0%, transparent 60%);
-}
-.chef-tag {
-  position:absolute; bottom:0; left:0; right:0;
-  background:rgba(9,8,5,.88);
-  padding:1rem 1.5rem;
-  border-top:1px solid var(--border);
-}
-.chef-tag-title {
-  font-family:var(--ff-ui); font-size:.58rem;
-  letter-spacing:.25em; text-transform:uppercase;
-  color:var(--copper); display:block;
-}
-.chef-tag-name {
-  font-family:var(--ff-display); font-size:1.2rem;
-  color:var(--cream-muted);
-}
-.chef-info h2 {
-  font-family:var(--ff-display);
-  font-size:clamp(2rem,3.5vw,3rem);
-  font-weight:300; color:var(--cream); margin-bottom:.4rem;
-}
-.chef-info h2 em { font-style:italic; color:var(--copper-pale); }
-.chef-info p {
-  color:var(--body-text); line-height:1.9; font-size:1.05rem;
-  margin-bottom:1.2rem;
-}
-.chef-creds {
-  margin-top:2.5rem; padding-top:2rem;
-  border-top:1px solid var(--border-dim);
-  display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem;
-}
-.cred-item-label {
-  font-family:var(--ff-ui); font-size:.55rem;
-  letter-spacing:.22em; text-transform:uppercase;
-  color:var(--copper); display:block; margin-bottom:.3rem;
-}
-.cred-item-val {
-  font-family:var(--ff-display); font-size:1rem;
-  color:var(--cream-muted);
-}
+.chef-section{padding:8rem 5rem;background:var(--dark);display:grid;grid-template-columns:2fr 3fr;gap:6rem;align-items:center}
+.chef-portrait{position:relative;width:100%}
+.chef-portrait-img{width:100%;aspect-ratio:3/4;overflow:hidden}
+/* FIX: explicit cover */
+.chef-portrait-img img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.chef-tag{position:absolute;bottom:0;left:0;right:0;background:rgba(8,7,5,.88);padding:1rem 1.5rem;border-top:1px solid var(--border)}
+.chef-tag-title{font-family:var(--ff-u);font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--copper);display:block}
+.chef-tag-name{font-family:var(--ff-d);font-size:1.2rem;color:var(--cream-muted)}
+.chef-info h2{font-family:var(--ff-d);font-size:clamp(2rem,3.5vw,3rem);font-weight:300;color:var(--cream);margin-bottom:.4rem}
+.chef-info h2 em{font-style:italic;color:var(--copper-pale)}
+.chef-info p{color:var(--body-text);line-height:1.9;font-size:1.05rem;margin-bottom:1.2rem}
+.chef-creds{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border-dim);display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.cred-label{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);display:block;margin-bottom:.3rem}
+.cred-val{font-family:var(--ff-d);font-size:1rem;color:var(--cream-muted)}
 
 /* SOURCING */
-.sourcing {
-  padding:6rem 5rem; background:var(--charcoal);
-  display:grid; grid-template-columns:1fr 1fr; gap:6rem;
-  align-items:start;
-}
-.sourcing-text h2 {
-  font-family:var(--ff-display); font-size:clamp(2rem,3.5vw,3rem);
-  font-weight:300; color:var(--cream); margin-bottom:1.5rem;
-}
-.sourcing-text h2 em { font-style:italic; color:var(--copper-pale); }
-.sourcing-text p { color:var(--body-text); line-height:1.9; margin-bottom:1.2rem; }
-.source-list { margin-top:3rem; }
-.source-item {
-  display:flex; gap:1.5rem; align-items:flex-start;
-  padding:1.4rem 0; border-bottom:1px solid var(--border-dim);
-}
-.source-item:last-child { border-bottom:none; }
-.source-icon { font-size:1.6rem; flex-shrink:0; margin-top:.1rem; }
-.source-name {
-  font-family:var(--ff-display); font-size:1.1rem;
-  color:var(--cream); margin-bottom:.2rem;
-}
-.source-desc { font-size:.88rem; color:var(--dim); }
+.sourcing{padding:8rem 5rem;background:var(--charcoal);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.sourcing-text h2{font-family:var(--ff-d);font-size:clamp(2rem,3.5vw,3rem);font-weight:300;color:var(--cream);margin-bottom:1.5rem}
+.sourcing-text h2 em{font-style:italic;color:var(--copper-pale)}
+.sourcing-text p{color:var(--body-text);line-height:1.9;margin-bottom:1.2rem}
+.source-list{list-style:none}
+.source-item{display:flex;gap:1.5rem;align-items:flex-start;padding:1.4rem 0;border-bottom:1px solid var(--border-dim)}
+.source-item:last-child{border-bottom:none}
+.source-icon-img{width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0}
+/* FIX: explicit cover */
+.source-icon-img img{width:100%;height:100%;object-fit:cover}
+.source-name{font-family:var(--ff-d);font-size:1.1rem;color:var(--cream);margin-bottom:.2rem}
+.source-desc{font-size:.88rem;color:var(--dim)}
 
-/* FINAL CTA */
-.about-cta {
-  padding:7rem 5rem; text-align:center;
-  background:linear-gradient(135deg,var(--navy) 0%,#0b0907 100%);
-  position:relative; overflow:hidden;
-}
-.about-cta::before {
-  content:''; position:absolute; inset:0;
-  background:radial-gradient(ellipse at 50% 50%, rgba(181,114,46,.09) 0%, transparent 65%);
-}
-.about-cta h2 {
-  font-family:var(--ff-display); font-size:clamp(2rem,3.5vw,3.2rem);
-  font-weight:300; color:var(--cream);
-  margin-bottom:1rem; position:relative; z-index:1;
-}
-.about-cta p {
-  color:var(--body-text); max-width:440px;
-  margin:0 auto 2.5rem; position:relative; z-index:1;
-}
-.about-cta-btns {
-  display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
-  position:relative; z-index:1;
-}
+/* CTA */
+/* FIX: min-height so absolute img has a parent height to fill */
+.about-cta{position:relative;overflow:hidden;text-align:center;min-height:480px}
+.about-cta-img{position:absolute;inset:0}
+/* FIX: explicit cover */
+.about-cta-img img{width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.about-cta-overlay{position:absolute;inset:0;background:rgba(8,7,5,.8)}
+.about-cta-content{position:relative;z-index:2;padding:9rem 5rem}
+.about-cta h2{font-family:var(--ff-d);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;color:var(--cream);margin-bottom:1rem}
+.about-cta p{color:var(--body-text);max-width:440px;margin:0 auto 2.5rem}
+.about-cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 
-@media(max-width:1080px) {
-  .story-section { padding:5rem 2.5rem; grid-template-columns:1fr; gap:3rem; direction:ltr !important; }
-  .philosophy { padding:5rem 2.5rem; }
-  .pillars { padding:5rem 2.5rem; }
-  .pillars-grid { grid-template-columns:1fr; }
-  .chef-section { padding:5rem 2.5rem; grid-template-columns:1fr; gap:3rem; }
-  .chef-portrait { max-width:320px; }
-  .sourcing { padding:5rem 2.5rem; grid-template-columns:1fr; gap:3rem; }
-  .about-cta { padding:5rem 2.5rem; }
+@media(max-width:1080px){
+  /* FIX: on mobile stack and reset order */
+  .story{padding:5rem 2.5rem;grid-template-columns:1fr;gap:3rem}
+  .story.flip .story-img,.story.flip .story-text{order:unset}
+  .philosophy{padding:5rem 2.5rem}
+  .pillars{padding:5rem 2.5rem}
+  .pillars-grid{grid-template-columns:1fr}
+  .chef-section{padding:5rem 2.5rem;grid-template-columns:1fr;gap:3rem}
+  .chef-portrait{max-width:340px}
+  .sourcing{padding:5rem 2.5rem;grid-template-columns:1fr;gap:3rem}
+  .about-cta-content{padding:6rem 2.5rem}
 }
-@media(max-width:600px) {
-  .story-section,.philosophy,.pillars,.chef-section,.sourcing,.about-cta { padding-left:1.5rem; padding-right:1.5rem; }
-  .chef-creds { grid-template-columns:1fr; }
+@media(max-width:600px){
+  .story,.philosophy,.pillars,.sourcing{padding-left:1.5rem;padding-right:1.5rem}
+  .chef-section,.about-cta-content{padding-left:1.5rem;padding-right:1.5rem}
+  .chef-creds{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -210,48 +107,40 @@
 <nav class="nav" id="nav">
   <a class="nav-logo" href="index.html">Harbor <span>&</span> Ash</a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="menu.html">Menu</a></li>
-    <li><a href="bar.html">Bar & Drinks</a></li>
-    <li><a href="private.html">Private Dining</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="menu.html">Menu</a></li>
+    <li><a href="bar.html">Bar & Drinks</a></li><li><a href="private.html">Private Dining</a></li><li><a href="contact.html">Contact</a></li>
   </ul>
   <a class="nav-cta btn" href="reservations.html">Reserve a Table</a>
   <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="mob-menu" id="mobMenu">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="menu.html">Menu</a>
-  <a href="bar.html">Bar & Drinks</a>
-  <a href="private.html">Private Dining</a>
-  <a href="reservations.html">Reservations</a>
-  <a href="contact.html">Contact</a>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="menu.html">Menu</a>
+  <a href="bar.html">Bar & Drinks</a><a href="private.html">Private Dining</a>
+  <a href="reservations.html">Reservations</a><a href="contact.html">Contact</a>
 </div>
 
 <!-- PAGE HEADER -->
-<div style="height:76px"></div>
-<div class="page-header">
-  <div class="page-header-bg sea"></div>
-  <div class="page-header-glow"></div>
-  <div class="page-header-content">
+
+<div class="ph">
+  <div class="ph-img"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Coastal harbor at dusk" loading="eager"></div>
+  <div class="ph-overlay"></div>
+  <div class="ph-content">
     <span class="eyebrow">Our Story</span>
     <h1>Fire. Sea.<br><em>A Shared Table.</em></h1>
     <p>Harbor & Ash was built on a simple belief — that the best meals happen when great ingredients meet open fire, honest craft, and a room that feels like home.</p>
   </div>
 </div>
 
-<!-- ORIGIN STORY -->
-<section class="story-section">
-  <div class="story-visual reveal">🌊</div>
+<!-- ORIGIN -->
+<section class="story">
+  <div class="story-img reveal"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Coastal harbor waterfront" loading="lazy"></div>
   <div class="story-text">
     <span class="eyebrow">The Beginning</span>
     <h2>Born at the <em>Edge of the Water</em></h2>
     <div class="rule"></div>
     <p class="reveal">Harbor & Ash opened in 2019 in the historic waterfront district — a space that had been a fisherman's warehouse, a chandler's shop, and finally, a restaurant worthy of its surroundings.</p>
-    <p class="reveal reveal-delay-1">The concept was simple from the start: source the finest coastal ingredients, cook them with fire, and serve them in a space that felt both elevated and genuine. No performance. No pretension. Just exceptional food, made with care.</p>
-    <p class="reveal reveal-delay-2">The name itself is a nod to duality — the harbor for what comes from the water, the ash for what the fire leaves behind. Both essential. Both elemental.</p>
+    <p class="reveal reveal-d1">The concept was simple from the start: source the finest coastal ingredients, cook them with fire, and serve them in a space that felt both elevated and genuine. No performance. Just exceptional food, made with care.</p>
+    <p class="reveal reveal-d2">The name itself is a nod to duality — the harbor for what comes from the water, the ash for what the fire leaves behind. Both essential. Both elemental.</p>
   </div>
 </section>
 
@@ -261,16 +150,16 @@
   <blockquote class="reveal">"We believe the best restaurants feel like someone's home — just a very beautiful one, with a very good cook."</blockquote>
 </div>
 
-<!-- APPROACH STORY -->
-<section class="story-section flip" style="background:var(--dark)">
-  <div class="story-visual reveal">🔥</div>
+<!-- APPROACH -->
+<section class="story flip" style="background:var(--dark)">
+  <div class="story-img reveal"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Open fire cooking on grill" loading="lazy"></div>
   <div class="story-text">
     <span class="eyebrow">The Approach</span>
     <h2>Fire-Forward, <em>Coast-First</em></h2>
     <div class="rule"></div>
     <p class="reveal">Every dish at Harbor & Ash begins with one question: what does the fire do to this? Our custom-built hearth burns cherry, oak, and applewood — each wood lending a different character to whatever passes through the flame.</p>
-    <p class="reveal reveal-delay-1">The seafood comes from regional waters — day-boat caught where possible, sustainable always. The beef is dry-aged in-house. Pasta is made fresh each morning. Nothing is unnecessary. Everything has a reason.</p>
-    <p class="reveal reveal-delay-2">We serve the season. The menu changes every eight weeks as the coastline and the farms around us change — so there is always a reason to come back.</p>
+    <p class="reveal reveal-d1">The seafood comes from regional waters — day-boat caught where possible, sustainable always. The beef is dry-aged in-house. Pasta is made fresh each morning. Nothing is unnecessary. Everything has a reason.</p>
+    <p class="reveal reveal-d2">We serve the season. The menu changes every eight weeks as the coastline and the farms around us change — so there is always a reason to come back.</p>
   </div>
 </section>
 
@@ -280,56 +169,38 @@
   <h2 class="sec-title reveal">Three <em>Pillars</em></h2>
   <div class="pillars-grid">
     <div class="pillar reveal">
-      <span class="pillar-num">01</span>
-      <div class="pillar-name">The Ingredient</div>
-      <div class="pillar-desc">We start with sourcing. Day-boat seafood, dry-aged beef, coastal farm vegetables. If it isn't exceptional raw, the fire won't save it.</div>
+      <div class="pillar-img"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fresh quality ingredients" loading="lazy"></div>
+      <div class="pillar-body"><span class="pillar-num">01</span><div class="pillar-name">The Ingredient</div><div class="pillar-desc">Day-boat seafood, dry-aged beef, coastal farm vegetables. If it isn't exceptional raw, the fire won't save it.</div></div>
     </div>
-    <div class="pillar reveal reveal-delay-1">
-      <span class="pillar-num">02</span>
-      <div class="pillar-name">The Fire</div>
-      <div class="pillar-desc">Our open hearth is the heart of the kitchen. Cherry, oak, and applewood create depth, crust, and character that no other cooking method can replicate.</div>
+    <div class="pillar reveal reveal-d1">
+      <div class="pillar-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Wood fire flames in hearth" loading="lazy"></div>
+      <div class="pillar-body"><span class="pillar-num">02</span><div class="pillar-name">The Fire</div><div class="pillar-desc">Our open hearth is the heart of the kitchen. Cherry, oak, and applewood create depth, crust, and character no other method can replicate.</div></div>
     </div>
-    <div class="pillar reveal reveal-delay-2">
-      <span class="pillar-num">03</span>
-      <div class="pillar-name">The Room</div>
-      <div class="pillar-desc">A restaurant is more than food. Dark wood, candlelight, copper, water views — the room is designed to make every occasion feel worth remembering.</div>
+    <div class="pillar reveal reveal-d2">
+      <div class="pillar-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Restaurant dining room atmosphere" loading="lazy"></div>
+      <div class="pillar-body"><span class="pillar-num">03</span><div class="pillar-name">The Room</div><div class="pillar-desc">Dark wood, candlelight, copper, water views — the room is designed to make every occasion feel worth remembering.</div></div>
     </div>
   </div>
 </section>
 
 <!-- CHEF -->
 <section class="chef-section">
-  <div class="chef-card reveal">
-    <div class="chef-portrait">👨‍🍳</div>
-    <div class="chef-tag">
-      <span class="chef-tag-title">Executive Chef & Co-Founder</span>
-      <span class="chef-tag-name">Marcus Aldren</span>
-    </div>
+  <div class="chef-portrait reveal">
+    <div class="chef-portrait-img"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Executive chef in kitchen" loading="lazy"></div>
+    <div class="chef-tag"><span class="chef-tag-title">Executive Chef & Co-Founder</span><span class="chef-tag-name">Marcus Aldren</span></div>
   </div>
   <div class="chef-info">
     <span class="eyebrow">Meet the Chef</span>
     <h2>Cooking With <em>Fire & Intention</em></h2>
     <div class="rule"></div>
     <p class="reveal">With over two decades in coastal and fine dining kitchens — from the Atlantic seaboard to the Pacific Northwest — Marcus brings a deep reverence for open-fire technique and a restless curiosity about what the sea has to offer.</p>
-    <p class="reveal reveal-delay-1">Trained in classical French technique and refined through years of live-fire cooking, he brings a quiet intensity to the kitchen that you can taste in every plate. He sources personally. He eats simply. He cooks with fire.</p>
-    <p class="reveal reveal-delay-2">The seasonal tasting menu is his personal statement — changing every eight weeks as the coast changes with the seasons.</p>
-    <div class="chef-creds reveal reveal-delay-3">
-      <div>
-        <span class="cred-item-label">Trained At</span>
-        <span class="cred-item-val">Le Cordon Bleu, Paris</span>
-      </div>
-      <div>
-        <span class="cred-item-label">Specialty</span>
-        <span class="cred-item-val">Open-Fire & Live Hearth</span>
-      </div>
-      <div>
-        <span class="cred-item-label">Experience</span>
-        <span class="cred-item-val">22 Years in Fine Dining</span>
-      </div>
-      <div>
-        <span class="cred-item-label">Recognition</span>
-        <span class="cred-item-val">James Beard Nominee, 2022</span>
-      </div>
+    <p class="reveal reveal-d1">Trained in classical French technique and refined through years of live-fire cooking, he brings a quiet intensity to the kitchen that you can taste in every plate. He sources personally. He eats simply. He cooks with fire.</p>
+    <p class="reveal reveal-d2">The seasonal tasting menu is his personal statement — changing every eight weeks as the coast changes with the seasons.</p>
+    <div class="chef-creds reveal reveal-d3">
+      <div><span class="cred-label">Trained At</span><span class="cred-val">Le Cordon Bleu, Paris</span></div>
+      <div><span class="cred-label">Specialty</span><span class="cred-val">Open-Fire & Live Hearth</span></div>
+      <div><span class="cred-label">Experience</span><span class="cred-val">22 Years in Fine Dining</span></div>
+      <div><span class="cred-label">Recognition</span><span class="cred-val">James Beard Nominee, 2022</span></div>
     </div>
   </div>
 </section>
@@ -341,91 +212,49 @@
     <h2>Sourced With <em>Purpose</em></h2>
     <div class="rule"></div>
     <p class="reveal">We believe the best cooking starts long before the kitchen. Our relationships with fishers, ranchers, and farmers in the region are as important to us as any technique.</p>
-    <p class="reveal reveal-delay-1">Sustainability isn't a selling point here — it's simply how we've always worked. Because good ingredients require healthy oceans, healthy land, and relationships that last.</p>
+    <p class="reveal reveal-d1">Sustainability isn't a selling point — it's simply how we've always worked. Because good ingredients require healthy oceans, healthy land, and relationships that last.</p>
   </div>
-  <div class="source-list">
-    <div class="source-item reveal">
-      <span class="source-icon">🦞</span>
-      <div>
-        <div class="source-name">Day-Boat Seafood</div>
-        <div class="source-desc">Lobster, oysters, and fin fish sourced directly from regional fishers within 200 miles of the harbor.</div>
-      </div>
-    </div>
-    <div class="source-item reveal reveal-delay-1">
-      <span class="source-icon">🥩</span>
-      <div>
-        <div class="source-name">Dry-Aged Beef</div>
-        <div class="source-desc">All steaks are aged in-house using a custom salt-room program. Minimum 30 days, up to 60 for select cuts.</div>
-      </div>
-    </div>
-    <div class="source-item reveal reveal-delay-2">
-      <span class="source-icon">🌾</span>
-      <div>
-        <div class="source-name">Coastal Farm Produce</div>
-        <div class="source-desc">Vegetables, herbs, and grains sourced from farms within 150 miles, rotating with the season.</div>
-      </div>
-    </div>
-    <div class="source-item reveal reveal-delay-3">
-      <span class="source-icon">🪵</span>
-      <div>
-        <div class="source-name">Hardwood for the Hearth</div>
-        <div class="source-desc">Cherry, oak, and applewood sourced from regional orchards and sustainably managed forests.</div>
-      </div>
-    </div>
-  </div>
+  <ul class="source-list">
+    <li class="source-item reveal">
+      <div class="source-icon-img"><img src="https://images.unsplash.com/photo-1518732714860-b62714ce0c59?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Lobster" loading="lazy"></div>
+      <div><div class="source-name">Day-Boat Seafood</div><div class="source-desc">Lobster, oysters, and fin fish sourced directly from regional fishers within 200 miles of the harbor.</div></div>
+    </li>
+    <li class="source-item reveal reveal-d1">
+      <div class="source-icon-img"><img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Dry aged beef" loading="lazy"></div>
+      <div><div class="source-name">Dry-Aged Beef</div><div class="source-desc">All steaks aged in-house using a custom salt-room program. Minimum 30 days, up to 60 for select cuts.</div></div>
+    </li>
+    <li class="source-item reveal reveal-d2">
+      <div class="source-icon-img"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Fresh vegetables" loading="lazy"></div>
+      <div><div class="source-name">Coastal Farm Produce</div><div class="source-desc">Vegetables, herbs, and grains sourced from farms within 150 miles, rotating with the season.</div></div>
+    </li>
+    <li class="source-item reveal reveal-d3">
+      <div class="source-icon-img"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Hardwood logs" loading="lazy"></div>
+      <div><div class="source-name">Hardwood for the Hearth</div><div class="source-desc">Cherry, oak, and applewood sourced from regional orchards and sustainably managed forests.</div></div>
+    </li>
+  </ul>
 </section>
 
 <!-- CTA -->
 <div class="about-cta">
-  <span class="eyebrow">Ready to Visit</span>
-  <h2>Come See What the <em>Fire Tastes Like</em></h2>
-  <p>Reserve your table for dinner, or reach out to plan something more — a private dining experience, a catered event, a celebration worth remembering.</p>
-  <div class="about-cta-btns">
-    <a class="btn btn-fill" href="reservations.html">Reserve a Table</a>
-    <a class="btn btn-ghost" href="menu.html">View the Menu</a>
+  <div class="about-cta-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Fine dining interior" loading="lazy"></div>
+  <div class="about-cta-overlay"></div>
+  <div class="about-cta-content">
+    <span class="eyebrow">Ready to Visit</span>
+    <h2>Come See What the <em>Fire Tastes Like</em></h2>
+    <p>Reserve your table for dinner, or reach out to plan a private dining experience or catered event.</p>
+    <div class="about-cta-btns"><a class="btn btn-fill" href="reservations.html">Reserve a Table</a><a class="btn btn-ghost" href="menu.html">View the Menu</a></div>
   </div>
 </div>
 
-<!-- FOOTER -->
 <footer class="footer">
   <div class="footer-grid">
-    <div class="footer-brand">
-      <span class="footer-logo">Harbor <span>&</span> Ash</span>
-      <p>A modern steak and seafood restaurant centered around open-fire cooking, fresh coastal ingredients, and an elevated dining experience.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Explore</h4>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">Our Story</a></li>
-        <li><a href="menu.html">Dinner Menu</a></li>
-        <li><a href="bar.html">Bar & Drinks</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Experiences</h4>
-      <ul>
-        <li><a href="private.html">Private Dining</a></li>
-        <li><a href="contact.html">Catering</a></li>
-        <li><a href="reservations.html">Reservations</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Hours & Location</h4>
-      <p>12 Harbor View Drive<br>Coastal District<br><br>
-        <strong style="color:var(--copper-pale)">Lunch</strong> Wed–Sun 11:30–3<br>
-        <strong style="color:var(--copper-pale)">Dinner</strong> Tue–Sun 5–10<br>
-        <strong style="color:var(--copper-pale)">Brunch</strong> Sat–Sun 10–2
-      </p>
-    </div>
+    <div class="footer-brand"><span class="footer-logo">Harbor <span>&</span> Ash</span><p>A modern steak and seafood restaurant centered around open-fire cooking, fresh coastal ingredients, and an elevated dining experience.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Dinner Menu</a></li><li><a href="bar.html">Bar & Drinks</a></li></ul></div>
+    <div class="footer-col"><h4>Experiences</h4><ul><li><a href="private.html">Private Dining</a></li><li><a href="contact.html">Catering</a></li><li><a href="reservations.html">Reservations</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Hours & Location</h4><p>12 Harbor View Drive<br>Coastal District<br><br><strong style="color:var(--copper-pale)">Lunch</strong> Wed–Sun 11:30–3<br><strong style="color:var(--copper-pale)">Dinner</strong> Tue–Sun 5–10<br><strong style="color:var(--copper-pale)">Brunch</strong> Sat–Sun 10–2</p></div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2024 Harbor & Ash. All rights reserved.</p>
-    <p>Reservations recommended · Smart casual dress</p>
-  </div>
+  <div class="footer-bottom"><p>© 2024 Harbor & Ash. All rights reserved.</p><p>Reservations recommended · Smart casual dress</p></div>
 </footer>
-
 <script src="main.js"></script>
 </body>
 </html>

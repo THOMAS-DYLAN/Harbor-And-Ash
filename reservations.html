@@ -7,173 +7,59 @@
 <meta name="description" content="Reserve a table at Harbor & Ash — coastal fine dining, finished in flame.">
 <link rel="stylesheet" href="style.css">
 <style>
-/* RESERVATIONS LAYOUT */
-.res-layout {
-  display:grid; grid-template-columns:1fr 1fr;
-  min-height:calc(100vh - 76px);
-}
+/* FIX: padding-top clears the fixed nav now that the spacer div is removed */
+.res-layout{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - var(--nav-h));padding-top:var(--nav-h)}
 
-/* LEFT — INFO */
-.res-info {
-  background:var(--navy);
-  padding:6rem 5rem;
-  display:flex; flex-direction:column; justify-content:center;
-  position:relative; overflow:hidden;
-}
-.res-info::before {
-  content:'';
-  position:absolute; inset:0;
-  background:radial-gradient(ellipse at 30% 40%, rgba(181,114,46,.08) 0%, transparent 65%);
-}
-.res-info-content { position:relative; z-index:1; }
-.res-info h1 {
-  font-family:var(--ff-display);
-  font-size:clamp(2.4rem,4vw,4rem);
-  font-weight:300; color:var(--cream);
-  margin-bottom:1.2rem; line-height:1.05;
-}
-.res-info h1 em { font-style:italic; color:var(--copper-pale); }
-.res-info > .res-info-content > p {
-  color:var(--body-text); line-height:1.85; margin-bottom:3rem;
-}
+/* INFO SIDE */
+.res-info{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.res-info-img{position:absolute;inset:0}
+.res-info-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.res-info-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,7,5,.97) 0%,rgba(8,7,5,.7) 50%,rgba(8,7,5,.3) 100%)}
+.res-info-content{position:relative;z-index:2;padding:4rem 4rem 5rem}
+.res-info h1{font-family:var(--ff-d);font-size:clamp(2.4rem,4vw,4rem);font-weight:300;color:var(--cream);margin-bottom:1.2rem;line-height:1.05}
+.res-info h1 em{font-style:italic;color:var(--copper-pale)}
+.res-info>div>p{color:var(--body-text);line-height:1.85;margin-bottom:2.5rem;font-size:1rem}
+.hours-label{font-family:var(--ff-u);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--copper);display:block;margin-bottom:1rem}
+.hours-row{display:flex;justify-content:space-between;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--border-dim);font-size:.92rem}
+.hours-row:last-child{border-bottom:none}
+.hours-day{color:var(--dim);font-family:var(--ff-u);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.hours-time{color:var(--cream-muted)}
+.policies-block{margin-top:2.5rem}
+.pol-label{font-family:var(--ff-u);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--copper);display:block;margin-bottom:1rem}
+.pol-item{display:flex;gap:1rem;align-items:flex-start;padding:.45rem 0}
+.pol-bullet{color:var(--copper);flex-shrink:0}
+.pol-text{font-size:.87rem;color:var(--dim);line-height:1.7}
 
-/* Hours */
-.hours-block { margin-bottom:3rem; }
-.hours-label {
-  font-family:var(--ff-ui); font-size:.58rem;
-  letter-spacing:.28em; text-transform:uppercase;
-  color:var(--copper); display:block; margin-bottom:1rem;
-}
-.hours-row {
-  display:flex; justify-content:space-between; align-items:baseline;
-  padding:.7rem 0; border-bottom:1px solid var(--border-dim);
-  font-size:.92rem;
-}
-.hours-row:last-child { border-bottom:none; }
-.hours-day { color:var(--dim); font-family:var(--ff-ui); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; }
-.hours-time { color:var(--cream-muted); }
-
-/* Policies */
-.policies-block { }
-.policies-label {
-  font-family:var(--ff-ui); font-size:.58rem;
-  letter-spacing:.28em; text-transform:uppercase;
-  color:var(--copper); display:block; margin-bottom:1rem;
-}
-.policy-item {
-  display:flex; gap:1rem; align-items:flex-start;
-  padding:.5rem 0;
-}
-.policy-bullet { color:var(--copper); flex-shrink:0; margin-top:.1rem; }
-.policy-text { font-size:.88rem; color:var(--dim); line-height:1.7; }
-
-/* RIGHT — FORM */
-.res-form-area {
-  background:var(--dark);
-  padding:6rem 5rem;
-  display:flex; flex-direction:column; justify-content:center;
-}
-.res-form-area h2 {
-  font-family:var(--ff-display); font-size:2rem;
-  font-weight:300; color:var(--cream);
-  margin-bottom:.5rem;
-}
-.res-form-area > p {
-  font-size:.9rem; color:var(--dim);
-  font-style:italic; margin-bottom:2.5rem;
-}
-
-/* Form elements */
-.form-group { margin-bottom:1.4rem; }
-.form-group label {
-  display:block;
-  font-family:var(--ff-ui); font-size:.58rem;
-  letter-spacing:.22em; text-transform:uppercase;
-  color:var(--copper); margin-bottom:.55rem;
-}
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width:100%;
-  background:var(--charcoal);
-  border:1px solid var(--border-dim);
-  color:var(--cream);
-  padding:.9rem 1.15rem;
-  font-family:var(--ff-body); font-size:.98rem;
-  transition:border-color .3s;
-  outline:none; -webkit-appearance:none; appearance:none;
-}
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus { border-color:var(--copper); }
-.form-group textarea { resize:vertical; min-height:90px; }
-.form-group select {
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b5722e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-  background-repeat:no-repeat; background-position:right 1rem center;
-  padding-right:2.5rem;
-}
-.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-
-/* Special note field */
-.form-special {
-  padding:.8rem 1.2rem;
-  background:rgba(181,114,46,.06);
-  border:1px solid var(--border);
-  margin-bottom:1.5rem;
-}
-.form-special p {
-  font-family:var(--ff-ui); font-size:.58rem;
-  letter-spacing:.14em; color:var(--copper-pale); line-height:1.7;
-}
-
-/* Submit */
-.form-submit { margin-top:1.5rem; }
-.form-submit .btn { width:100%; text-align:center; font-size:.65rem; padding:1.1rem; }
-
-/* Success */
-.form-success {
-  display:none; text-align:center; padding:3rem 1rem;
-}
-.form-success-icon { font-size:3rem; display:block; margin-bottom:1.5rem; }
-.form-success h3 {
-  font-family:var(--ff-display); font-size:2rem;
-  font-weight:300; color:var(--cream); margin-bottom:1rem;
-}
-.form-success p { color:var(--body-text); line-height:1.8; }
-
-/* Walk-ins */
-.walkin-note {
-  margin-top:3rem; padding:1.5rem 2rem;
-  border:1px solid var(--border-dim);
-  background:rgba(181,114,46,.03);
-}
-.walkin-note p {
-  font-size:.88rem; color:var(--dim); line-height:1.7;
-}
-.walkin-note strong { color:var(--copper-pale); font-weight:400; }
+/* FORM SIDE */
+.res-form-area{background:var(--dark);padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.res-form-area h2{font-family:var(--ff-d);font-size:2rem;font-weight:300;color:var(--cream);margin-bottom:.4rem}
+.res-form-area>p{font-size:.9rem;color:var(--dim);font-style:italic;margin-bottom:2.5rem}
+.walkin-note{margin-top:2rem;padding:1.4rem 1.8rem;border:1px solid var(--border-dim);background:rgba(181,113,44,.03)}
+.walkin-note p{font-size:.88rem;color:var(--dim);line-height:1.7}
+.walkin-note strong{color:var(--copper-pale);font-weight:400}
 
 /* LARGE PARTIES */
-.large-party {
-  padding:6rem 5rem;
-  background:var(--charcoal);
-  display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;
-}
-.large-party-text h2 {
-  font-family:var(--ff-display); font-size:clamp(1.8rem,3vw,2.8rem);
-  font-weight:300; color:var(--cream); margin-bottom:1.2rem;
-}
-.large-party-text h2 em { font-style:italic; color:var(--copper-pale); }
-.large-party-text p { color:var(--body-text); line-height:1.9; margin-bottom:1.5rem; }
+.large-party{padding:6rem 5rem;background:var(--charcoal);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.lp-text h2{font-family:var(--ff-d);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;color:var(--cream);margin-bottom:1.2rem}
+.lp-text h2 em{font-style:italic;color:var(--copper-pale)}
+.lp-text p{color:var(--body-text);line-height:1.9;margin-bottom:1.2rem}
+.lp-contact{padding:2.5rem;background:var(--dark);border:1px solid var(--border-dim)}
+.lp-citem{margin-bottom:2rem}
+.lp-citem:last-child{margin-bottom:0}
+.lp-clabel{font-family:var(--ff-u);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:.3rem}
+.lp-cval{font-family:var(--ff-d);font-size:1.2rem;color:var(--cream-muted)}
+.lp-cval a{transition:color .3s}
+.lp-cval a:hover{color:var(--copper-lt)}
 
-@media(max-width:1080px) {
-  .res-layout { grid-template-columns:1fr; }
-  .res-info { padding:5rem 2.5rem; }
-  .res-form-area { padding:5rem 2.5rem; }
-  .large-party { padding:5rem 2.5rem; grid-template-columns:1fr; gap:3rem; }
+@media(max-width:1080px){
+  .res-layout{grid-template-columns:1fr}
+  .res-info{min-height:60vh}
+  .res-info-content{padding:2.5rem 2.5rem 4rem}
+  .res-form-area{padding:4rem 2.5rem}
+  .large-party{padding:5rem 2.5rem;grid-template-columns:1fr;gap:3rem}
 }
-@media(max-width:600px) {
-  .res-info,.res-form-area,.large-party { padding-left:1.5rem; padding-right:1.5rem; }
-  .form-row { grid-template-columns:1fr; }
+@media(max-width:600px){
+  .res-info-content,.res-form-area,.large-party{padding-left:1.5rem;padding-right:1.5rem}
 }
 </style>
 </head>
@@ -182,12 +68,8 @@
 <nav class="nav" id="nav">
   <a class="nav-logo" href="index.html">Harbor <span>&</span> Ash</a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="menu.html">Menu</a></li>
-    <li><a href="bar.html">Bar & Drinks</a></li>
-    <li><a href="private.html">Private Dining</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="menu.html">Menu</a></li>
+    <li><a href="bar.html">Bar & Drinks</a></li><li><a href="private.html">Private Dining</a></li><li><a href="contact.html">Contact</a></li>
   </ul>
   <a class="nav-cta btn" href="reservations.html">Reserve a Table</a>
   <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -198,32 +80,29 @@
   <a href="reservations.html">Reservations</a><a href="contact.html">Contact</a>
 </div>
 
-<div style="height:76px"></div>
+
 <div class="res-layout">
 
-  <!-- INFO SIDE -->
+  <!-- INFO + IMAGE SIDE -->
   <div class="res-info">
+    <div class="res-info-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Harbor & Ash dining room at night" loading="eager"></div>
+    <div class="res-info-overlay"></div>
     <div class="res-info-content">
-      <span class="eyebrow reveal">Make a Reservation</span>
-      <h1 class="reveal">Secure Your <em>Table</em></h1>
-      <p class="reveal">Reservations are recommended for dinner service. Walk-ins are welcome at the bar and in the lounge area, subject to availability.</p>
-
-      <div class="hours-block reveal">
-        <span class="hours-label">Hours of Service</span>
-        <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">Closed</span></div>
-        <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">Dinner 5 – 10 pm</span></div>
-        <div class="hours-row"><span class="hours-day">Wednesday – Friday</span><span class="hours-time">Lunch 11:30–3 · Dinner 5–10</span></div>
-        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">Brunch 10–2 · Dinner 5–10:30</span></div>
-        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Brunch 10–2 · Dinner 5–9</span></div>
-      </div>
-
-      <div class="policies-block reveal">
-        <span class="policies-label">Reservation Policies</span>
-        <div class="policy-item"><span class="policy-bullet">—</span><span class="policy-text">Reservations held for 15 minutes past the booking time.</span></div>
-        <div class="policy-item"><span class="policy-bullet">—</span><span class="policy-text">Parties of 7 or more: please call or use the large party form below.</span></div>
-        <div class="policy-item"><span class="policy-bullet">—</span><span class="policy-text">Dress code: Smart casual. We ask guests to avoid athletic wear.</span></div>
-        <div class="policy-item"><span class="policy-bullet">—</span><span class="policy-text">Cancellations within 24 hours may incur a fee for parties of 4+.</span></div>
-        <div class="policy-item"><span class="policy-bullet">—</span><span class="policy-text">For private dining and events of 12+, please contact our events team.</span></div>
+      <span class="eyebrow">Make a Reservation</span>
+      <h1>Secure Your <em>Table</em></h1>
+      <p>Reservations are recommended for dinner service. Walk-ins welcome at the bar subject to availability.</p>
+      <span class="hours-label">Hours of Service</span>
+      <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">Closed</span></div>
+      <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">Dinner 5–10 pm</span></div>
+      <div class="hours-row"><span class="hours-day">Wednesday – Friday</span><span class="hours-time">Lunch 11:30–3 · Dinner 5–10</span></div>
+      <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">Brunch 10–2 · Dinner 5–10:30</span></div>
+      <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Brunch 10–2 · Dinner 5–9</span></div>
+      <div class="policies-block">
+        <span class="pol-label">Policies</span>
+        <div class="pol-item"><span class="pol-bullet">—</span><span class="pol-text">Reservations held 15 minutes past booking time.</span></div>
+        <div class="pol-item"><span class="pol-bullet">—</span><span class="pol-text">Parties of 7+: please call or use the large party form below.</span></div>
+        <div class="pol-item"><span class="pol-bullet">—</span><span class="pol-text">Dress code: Smart casual. No athletic wear.</span></div>
+        <div class="pol-item"><span class="pol-bullet">—</span><span class="pol-text">Cancellations within 24 hours may incur a fee for parties of 4+.</span></div>
       </div>
     </div>
   </div>
@@ -232,197 +111,81 @@
   <div class="res-form-area">
     <h2>Reserve Your Table</h2>
     <p>Fill out the form and we'll confirm within a few hours.</p>
-
-    <form id="resForm" data-validate>
+    <form id="resForm" data-v>
       <div class="form-row">
-        <div class="form-group">
-          <label for="firstName">First Name</label>
-          <input type="text" id="firstName" name="firstName" placeholder="Jane" required>
-        </div>
-        <div class="form-group">
-          <label for="lastName">Last Name</label>
-          <input type="text" id="lastName" name="lastName" placeholder="Smith" required>
-        </div>
+        <div class="fg"><label for="fn">First Name</label><input type="text" id="fn" placeholder="Jane" required></div>
+        <div class="fg"><label for="ln">Last Name</label><input type="text" id="ln" placeholder="Smith" required></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="jane@email.com" required>
-        </div>
-        <div class="form-group">
-          <label for="phone">Phone</label>
-          <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required>
-        </div>
+        <div class="fg"><label for="em">Email</label><input type="email" id="em" placeholder="jane@email.com" required></div>
+        <div class="fg"><label for="ph">Phone</label><input type="tel" id="ph" placeholder="(555) 000-0000" required></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label for="date">Preferred Date</label>
-          <input type="date" id="date" name="date" required>
-        </div>
-        <div class="form-group">
-          <label for="time">Preferred Time</label>
-          <select id="time" name="time" required>
+        <div class="fg"><label for="dt">Preferred Date</label><input type="date" id="dt" required></div>
+        <div class="fg"><label for="tm">Preferred Time</label>
+          <select id="tm" required>
             <option value="" disabled selected>Select a time</option>
-            <optgroup label="Lunch (Wed–Sun)">
-              <option>11:30 am</option>
-              <option>12:00 pm</option>
-              <option>12:30 pm</option>
-              <option>1:00 pm</option>
-              <option>1:30 pm</option>
-            </optgroup>
-            <optgroup label="Dinner">
-              <option>5:00 pm</option>
-              <option>5:30 pm</option>
-              <option>6:00 pm</option>
-              <option>6:30 pm</option>
-              <option>7:00 pm</option>
-              <option>7:30 pm</option>
-              <option>8:00 pm</option>
-              <option>8:30 pm</option>
-              <option>9:00 pm</option>
-            </optgroup>
+            <optgroup label="Lunch (Wed–Sun)"><option>11:30 am</option><option>12:00 pm</option><option>12:30 pm</option><option>1:00 pm</option></optgroup>
+            <optgroup label="Dinner"><option>5:00 pm</option><option>5:30 pm</option><option>6:00 pm</option><option>6:30 pm</option><option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option></optgroup>
           </select>
         </div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label for="party">Party Size</label>
-          <select id="party" name="party" required>
+        <div class="fg"><label for="ps">Party Size</label>
+          <select id="ps" required>
             <option value="" disabled selected>Guests</option>
-            <option>1 guest</option>
-            <option>2 guests</option>
-            <option>3 guests</option>
-            <option>4 guests</option>
-            <option>5 guests</option>
-            <option>6 guests</option>
-            <option>Large Party (7+) — see below</option>
+            <option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>Large Party (7+) — see below</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="occasion">Occasion</label>
-          <select id="occasion" name="occasion">
+        <div class="fg"><label for="oc">Occasion</label>
+          <select id="oc">
             <option value="">No special occasion</option>
-            <option>Birthday</option>
-            <option>Anniversary</option>
-            <option>Date night</option>
-            <option>Business dinner</option>
-            <option>Celebration</option>
-            <option>Other</option>
+            <option>Birthday</option><option>Anniversary</option><option>Date night</option><option>Business dinner</option><option>Celebration</option><option>Other</option>
           </select>
         </div>
       </div>
-      <div class="form-group">
-        <label for="requests">Special Requests or Dietary Notes</label>
-        <textarea id="requests" name="requests" placeholder="Allergies, dietary restrictions, seating preferences, accessibility needs…"></textarea>
-      </div>
-
-      <div class="form-special">
-        <p>🍷 Interested in the Seasonal Tasting Menu or wine pairings? Note it above and we'll prepare accordingly. The tasting menu requires advance reservation and a minimum of 2 guests.</p>
-      </div>
-
-      <div class="form-submit">
-        <button type="submit" class="btn btn-fill">Confirm Reservation Request</button>
-      </div>
+      <div class="fg"><label for="rq">Special Requests or Dietary Notes</label><textarea id="rq" placeholder="Allergies, dietary restrictions, seating preferences, accessibility needs…"></textarea></div>
+      <button type="submit" class="btn btn-fill" style="width:100%;text-align:center;padding:1.1rem;font-size:.65rem">Confirm Reservation Request</button>
     </form>
-
     <div class="form-success" id="resSuccess">
       <span class="form-success-icon">🕯️</span>
       <h3>We'll See You at the Table</h3>
-      <p>Your reservation request has been received. We'll confirm by email within a few hours. If you need to adjust, reply to that email or call us at (555) 842-1190.</p>
+      <p>Your request has been received. We'll confirm by email within a few hours. To adjust, call us at (555) 842-1190.</p>
     </div>
-
-    <div class="walkin-note">
-      <p><strong>Walk-ins welcome</strong> at the bar and lounge, subject to availability. Call ahead at <strong>(555) 842-1190</strong> to check same-day availability.</p>
-    </div>
+    <div class="walkin-note"><p><strong>Walk-ins welcome</strong> at the bar and lounge. Call ahead at <strong>(555) 842-1190</strong> to check same-day availability.</p></div>
   </div>
 
 </div>
 
 <!-- LARGE PARTIES -->
 <section class="large-party">
-  <div class="large-party-text">
+  <div class="lp-text">
     <span class="eyebrow">Groups of 7 or More</span>
     <h2>Planning a <em>Larger Gathering?</em></h2>
     <div class="rule"></div>
-    <p>For parties of 7 or more, we ask that you reach out directly — we'll work with you to find the right room, build a custom menu, and make sure your group has exactly what it needs.</p>
-    <p>Our private dining team responds to all inquiries within one business day.</p>
-    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+    <p class="reveal">For parties of 7 or more, reach out directly — we'll find the right room, build a custom menu, and make sure your group has exactly what it needs.</p>
+    <p class="reveal reveal-d1">Our private dining team responds to all inquiries within one business day.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
       <a class="btn btn-fill" href="private.html">Private Dining</a>
       <a class="btn btn-ghost" href="contact.html">Contact Events Team</a>
     </div>
   </div>
-  <div style="padding:3rem;background:var(--dark);border:1px solid var(--border-dim);">
-    <span class="eyebrow">Contact</span>
-    <div style="margin-bottom:2rem;">
-      <span style="font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:.3rem;">Phone</span>
-      <span style="font-family:var(--ff-display);font-size:1.4rem;color:var(--cream-muted);">(555) 842-1190</span>
-    </div>
-    <div style="margin-bottom:2rem;">
-      <span style="font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:.3rem;">Events Email</span>
-      <span style="font-family:var(--ff-display);font-size:1.1rem;color:var(--cream-muted);">events@harborandash.com</span>
-    </div>
-    <div>
-      <span style="font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:.3rem;">Address</span>
-      <span style="font-family:var(--ff-display);font-size:1.1rem;color:var(--cream-muted);">12 Harbor View Drive<br>Coastal District</span>
-    </div>
+  <div class="lp-contact reveal">
+    <div class="lp-citem"><span class="lp-clabel">Phone</span><div class="lp-cval"><a href="tel:+15558421190">(555) 842-1190</a></div></div>
+    <div class="lp-citem"><span class="lp-clabel">Events Email</span><div class="lp-cval"><a href="mailto:events@harborandash.com">events@harborandash.com</a></div></div>
+    <div class="lp-citem"><span class="lp-clabel">Address</span><div class="lp-cval">12 Harbor View Drive<br>Coastal District</div></div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer class="footer">
   <div class="footer-grid">
-    <div class="footer-brand">
-      <span class="footer-logo">Harbor <span>&</span> Ash</span>
-      <p>A modern steak and seafood restaurant centered around open-fire cooking, fresh coastal ingredients, and an elevated dining experience.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Explore</h4>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">Our Story</a></li>
-        <li><a href="menu.html">Dinner Menu</a></li>
-        <li><a href="bar.html">Bar & Drinks</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Experiences</h4>
-      <ul>
-        <li><a href="private.html">Private Dining</a></li>
-        <li><a href="contact.html">Catering</a></li>
-        <li><a href="reservations.html">Reservations</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Hours & Location</h4>
-      <p>12 Harbor View Drive<br>Coastal District<br><br>
-        <strong style="color:var(--copper-pale)">Lunch</strong> Wed–Sun 11:30–3<br>
-        <strong style="color:var(--copper-pale)">Dinner</strong> Tue–Sun 5–10<br>
-        <strong style="color:var(--copper-pale)">Brunch</strong> Sat–Sun 10–2
-      </p>
-    </div>
+    <div class="footer-brand"><span class="footer-logo">Harbor <span>&</span> Ash</span><p>A modern steak and seafood restaurant centered around open-fire cooking, fresh coastal ingredients, and an elevated dining experience.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Dinner Menu</a></li><li><a href="bar.html">Bar & Drinks</a></li></ul></div>
+    <div class="footer-col"><h4>Experiences</h4><ul><li><a href="private.html">Private Dining</a></li><li><a href="contact.html">Catering</a></li><li><a href="reservations.html">Reservations</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Hours & Location</h4><p>12 Harbor View Drive<br>Coastal District<br><br><strong style="color:var(--copper-pale)">Lunch</strong> Wed–Sun 11:30–3<br><strong style="color:var(--copper-pale)">Dinner</strong> Tue–Sun 5–10<br><strong style="color:var(--copper-pale)">Brunch</strong> Sat–Sun 10–2</p></div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2024 Harbor & Ash. All rights reserved.</p>
-    <p>Reservations held 15 minutes · Smart casual dress</p>
-  </div>
+  <div class="footer-bottom"><p>© 2024 Harbor & Ash. All rights reserved.</p><p>Reservations held 15 minutes · Smart casual dress</p></div>
 </footer>
-
 <script src="main.js"></script>
-<script>
-// Custom validation wiring for this page
-document.getElementById('resForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  let valid = true;
-  this.querySelectorAll('[required]').forEach(f => {
-    f.style.borderColor = f.value.trim() ? '' : '#c0392b';
-    if (!f.value.trim()) valid = false;
-  });
-  if (valid) {
-    this.style.display = 'none';
-    document.getElementById('resSuccess').style.display = 'block';
-  }
-});
-</script>
 </body>
 </html>

@@ -4,169 +4,93 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Private Dining & Events — Harbor & Ash</title>
-<meta name="description" content="Three intimate private dining rooms at Harbor & Ash — for rehearsal dinners, milestone birthdays, corporate events, and celebrations of all kinds.">
+<meta name="description" content="Three intimate private dining rooms at Harbor & Ash for rehearsal dinners, milestone birthdays, corporate events, and celebrations.">
 <link rel="stylesheet" href="style.css">
 <style>
 /* ROOMS */
-.rooms-section { padding:7rem 5rem; background:var(--dark); }
-.rooms-grid {
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:1.5rem; margin-top:4rem;
-}
-.room-card {
-  border:1px solid var(--border-dim); overflow:hidden;
-  transition:border-color .35s;
-}
-.room-card:hover { border-color:var(--copper); }
-.room-visual {
-  aspect-ratio:4/3;
-  background:linear-gradient(145deg,#0d1a2c,#1a0e04);
-  display:flex; align-items:center; justify-content:center;
-  font-size:4.5rem; position:relative;
-}
-.room-tag {
-  position:absolute; top:1rem; left:1rem;
-  font-family:var(--ff-ui); font-size:.54rem;
-  letter-spacing:.2em; text-transform:uppercase;
-  background:rgba(9,8,5,.85); color:var(--copper);
-  padding:.4rem .9rem; border:1px solid var(--border);
-  backdrop-filter:blur(4px);
-}
-.room-info { padding:2rem; }
-.room-name {
-  font-family:var(--ff-display); font-size:1.5rem;
-  color:var(--cream); margin-bottom:.3rem;
-}
-.room-cap {
-  font-family:var(--ff-ui); font-size:.58rem;
-  letter-spacing:.2em; text-transform:uppercase;
-  color:var(--copper); margin-bottom:1rem;
-}
-.room-desc { font-size:.9rem; color:var(--dim); line-height:1.75; margin-bottom:1.4rem; }
-.room-features { list-style:none; }
-.room-features li {
-  font-size:.85rem; color:var(--body-text);
-  padding:.28rem 0; display:flex; align-items:center; gap:.6rem;
-}
-.room-features li::before { content:'—'; color:var(--copper); flex-shrink:0; }
+.rooms{padding:8rem 5rem;background:var(--dark)}
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.room-card{border:1px solid var(--border-dim);overflow:hidden;transition:border-color .35s}
+.room-card:hover{border-color:var(--copper)}
+.room-img{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative}
+.room-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.room-card:hover .room-img img{transform:scale(1.05)}
+.room-tag{position:absolute;top:1rem;left:1rem;font-family:var(--ff-u);font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(8,7,5,.88);color:var(--copper);padding:.4rem .9rem;border:1px solid var(--border);backdrop-filter:blur(4px)}
+.room-info{padding:2rem}
+.room-name{font-family:var(--ff-d);font-size:1.5rem;color:var(--cream);margin-bottom:.3rem}
+.room-cap{font-family:var(--ff-u);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:1rem}
+.room-desc{font-size:.9rem;color:var(--dim);line-height:1.75;margin-bottom:1.2rem}
+.room-features{list-style:none}
+.room-features li{font-size:.85rem;color:var(--body-text);padding:.28rem 0;display:flex;align-items:center;gap:.6rem}
+.room-features li::before{content:'—';color:var(--copper);flex-shrink:0}
 
 /* EVENTS */
-.events-section { padding:7rem 5rem; background:var(--charcoal); }
-.events-grid {
-  display:grid; grid-template-columns:repeat(2,1fr);
-  gap:2rem; margin-top:4rem;
-}
-.event-card {
-  padding:3rem 2.5rem;
-  border-left:2px solid var(--copper);
-  background:rgba(181,114,46,.03);
-  transition:background .35s;
-}
-.event-card:hover { background:rgba(181,114,46,.08); }
-.event-icon { font-size:2.2rem; margin-bottom:1.2rem; display:block; }
-.event-name {
-  font-family:var(--ff-display); font-size:1.5rem;
-  color:var(--cream); margin-bottom:.6rem;
-}
-.event-desc { font-size:.9rem; color:var(--dim); line-height:1.8; }
+.events{padding:0;display:grid;grid-template-columns:1fr 1fr}
+.event-img-col{overflow:hidden;position:relative;min-height:60vh}
+.event-img-col img{width:100%;height:100%;object-fit:cover}
+.event-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent 40%,var(--charcoal) 100%)}
+.event-text-col{background:var(--charcoal);padding:6rem 5rem;display:flex;flex-direction:column;justify-content:center}
+.event-text-col h2{font-family:var(--ff-d);font-size:clamp(2rem,3.5vw,3rem);font-weight:300;color:var(--cream);margin-bottom:3rem}
+.event-text-col h2 em{font-style:italic;color:var(--copper-pale)}
+.event-list{list-style:none;display:flex;flex-direction:column;gap:0}
+.event-item{padding:1.8rem 0;border-bottom:1px solid var(--border-dim);display:flex;gap:1.5rem;align-items:flex-start;transition:padding-left .3s}
+.event-item:hover{padding-left:.5rem}
+.event-item:last-child{border-bottom:none}
+.ei-icon{font-size:1.5rem;flex-shrink:0;margin-top:.1rem}
+.ei-name{font-family:var(--ff-d);font-size:1.25rem;color:var(--cream);margin-bottom:.4rem}
+.ei-desc{font-size:.9rem;color:var(--dim);line-height:1.75}
 
 /* PROCESS */
-.process { padding:7rem 5rem; background:var(--dark); }
-.process-steps {
-  display:grid; grid-template-columns:repeat(4,1fr);
-  gap:0; margin-top:4rem;
-  position:relative;
-}
-.process-steps::before {
-  content:''; position:absolute; top:2.2rem; left:10%; right:10%;
-  height:1px; background:var(--border-dim);
-  z-index:0;
-}
-.step { text-align:center; padding:0 1rem; position:relative; z-index:1; }
-.step-num {
-  width:44px; height:44px; border-radius:50%;
-  background:var(--charcoal); border:1px solid var(--copper);
-  display:inline-flex; align-items:center; justify-content:center;
-  font-family:var(--ff-display); font-size:1.2rem; color:var(--copper);
-  margin-bottom:1.5rem;
-}
-.step-title {
-  font-family:var(--ff-display); font-size:1.1rem;
-  color:var(--cream); margin-bottom:.5rem;
-}
-.step-desc { font-size:.85rem; color:var(--dim); line-height:1.75; }
+.process{padding:8rem 5rem;background:var(--dark)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:1.35rem;left:12%;right:12%;height:1px;background:var(--border-dim);z-index:0}
+.step{text-align:center;padding:0 1rem;position:relative;z-index:1}
+.step-num{width:44px;height:44px;border-radius:50%;background:var(--charcoal);border:1px solid var(--copper);display:inline-flex;align-items:center;justify-content:center;font-family:var(--ff-d);font-size:1.2rem;color:var(--copper);margin-bottom:1.5rem}
+.step-title{font-family:var(--ff-d);font-size:1.1rem;color:var(--cream);margin-bottom:.5rem}
+.step-desc{font-size:.85rem;color:var(--dim);line-height:1.75}
 
-/* MENUS */
-.catering-menus { padding:7rem 5rem; background:var(--charcoal); }
-.menu-options {
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:1px; background:var(--border-dim); margin-top:4rem;
-}
-.menu-opt {
-  background:var(--charcoal); padding:3rem 2.4rem;
-  position:relative; transition:background .35s;
-}
-.menu-opt.featured { background:var(--navy); }
-.menu-opt:hover { background:var(--brown); }
-.opt-tag {
-  font-family:var(--ff-ui); font-size:.54rem;
-  letter-spacing:.2em; text-transform:uppercase;
-  background:var(--copper); color:var(--black);
-  padding:.3rem .8rem; display:inline-block;
-  margin-bottom:1.5rem;
-}
-.opt-name {
-  font-family:var(--ff-display); font-size:1.5rem;
-  color:var(--cream); margin-bottom:.4rem;
-}
-.opt-guests {
-  font-family:var(--ff-ui); font-size:.58rem;
-  letter-spacing:.16em; text-transform:uppercase;
-  color:var(--copper); margin-bottom:1.2rem;
-}
-.opt-includes { list-style:none; margin-bottom:1.8rem; }
-.opt-includes li {
-  font-size:.88rem; color:var(--dim);
-  padding:.3rem 0; display:flex; gap:.7rem; align-items:flex-start;
-}
-.opt-includes li::before { content:'✓'; color:var(--copper); flex-shrink:0; margin-top:.05rem; }
+/* PACKAGES */
+.packages{padding:8rem 5rem;background:var(--charcoal)}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-dim);margin-top:4rem}
+.pkg{background:var(--charcoal);padding:3rem 2.4rem;position:relative;transition:background .35s}
+.pkg:hover{background:var(--brown)}
+.pkg.featured{background:var(--navy)}
+.pkg.featured:hover{background:#0e2138}
+.pkg-tag{font-family:var(--ff-u);font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;background:var(--copper);color:var(--black);padding:.3rem .8rem;display:inline-block;margin-bottom:1.5rem}
+.pkg-name{font-family:var(--ff-d);font-size:1.5rem;color:var(--cream);margin-bottom:.4rem}
+.pkg-guests{font-family:var(--ff-u);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-bottom:1.2rem}
+.pkg-includes{list-style:none;margin-bottom:1.8rem}
+.pkg-includes li{font-size:.88rem;color:var(--dim);padding:.3rem 0;display:flex;gap:.7rem;align-items:flex-start}
+.pkg-includes li::before{content:'✓';color:var(--copper);flex-shrink:0;margin-top:.05rem}
 
-/* INQUIRY CTA */
-.inquiry-cta {
-  padding:7rem 5rem; text-align:center;
-  background:linear-gradient(135deg,var(--navy),#0a0806);
-  position:relative; overflow:hidden;
-}
-.inquiry-cta::before {
-  content:''; position:absolute; inset:0;
-  background:radial-gradient(ellipse at 50% 50%, rgba(181,114,46,.08) 0%, transparent 65%);
-}
-.inquiry-cta h2 {
-  font-family:var(--ff-display); font-size:clamp(2rem,3.5vw,3.5rem);
-  font-weight:300; color:var(--cream);
-  margin-bottom:1rem; position:relative; z-index:1;
-}
-.inquiry-cta h2 em { font-style:italic; color:var(--copper-pale); }
-.inquiry-cta p {
-  color:var(--body-text); max-width:480px; margin:0 auto 2.5rem;
-  position:relative; z-index:1;
-}
-.inquiry-cta-btns {
-  display:flex; gap:1rem; justify-content:center;
-  flex-wrap:wrap; position:relative; z-index:1;
-}
+/* CTA */
+/* FIX: min-height ensures the absolute-positioned background image has height to fill */
+.private-cta{position:relative;overflow:hidden;text-align:center;min-height:480px}
+.private-cta-img{position:absolute;inset:0}
+.private-cta-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+.private-cta-overlay{position:absolute;inset:0;background:rgba(8,7,5,.82)}
+.private-cta-content{position:relative;z-index:2;padding:9rem 5rem}
+.private-cta h2{font-family:var(--ff-d);font-size:clamp(2rem,3.5vw,3.5rem);font-weight:300;color:var(--cream);margin-bottom:1rem}
+.private-cta h2 em{font-style:italic;color:var(--copper-pale)}
+.private-cta p{color:var(--body-text);max-width:480px;margin:0 auto 2.5rem}
+.private-cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 
-@media(max-width:1080px) {
-  .rooms-section,.events-section,.process,.catering-menus,.inquiry-cta { padding:5rem 2.5rem; }
-  .rooms-grid { grid-template-columns:1fr; }
-  .events-grid { grid-template-columns:1fr; }
-  .process-steps { grid-template-columns:repeat(2,1fr); gap:3rem; }
-  .process-steps::before { display:none; }
-  .menu-options { grid-template-columns:1fr; }
+@media(max-width:1080px){
+  .rooms,.events-text-col,.process,.packages{padding:5rem 2.5rem}
+  .rooms-grid{grid-template-columns:1fr}
+  .events{grid-template-columns:1fr}
+  .event-img-col{min-height:40vh}
+  .event-img-overlay{display:none}
+  .event-text-col{padding:4rem 2.5rem}
+  .process-steps{grid-template-columns:repeat(2,1fr);gap:3rem}
+  .process-steps::before{display:none}
+  .pkg-grid{grid-template-columns:1fr}
+  .private-cta-content{padding:6rem 2.5rem}
 }
-@media(max-width:600px) {
-  .rooms-section,.events-section,.process,.catering-menus,.inquiry-cta { padding-left:1.5rem; padding-right:1.5rem; }
-  .process-steps { grid-template-columns:1fr; }
+@media(max-width:600px){
+  .rooms,.process,.packages{padding-left:1.5rem;padding-right:1.5rem}
+  .event-text-col,.private-cta-content{padding-left:1.5rem;padding-right:1.5rem}
+  .process-steps{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -175,12 +99,8 @@
 <nav class="nav" id="nav">
   <a class="nav-logo" href="index.html">Harbor <span>&</span> Ash</a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="menu.html">Menu</a></li>
-    <li><a href="bar.html">Bar & Drinks</a></li>
-    <li><a href="private.html">Private Dining</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="menu.html">Menu</a></li>
+    <li><a href="bar.html">Bar & Drinks</a></li><li><a href="private.html">Private Dining</a></li><li><a href="contact.html">Contact</a></li>
   </ul>
   <a class="nav-cta btn" href="reservations.html">Reserve a Table</a>
   <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -191,231 +111,140 @@
   <a href="reservations.html">Reservations</a><a href="contact.html">Contact</a>
 </div>
 
-<div style="height:76px"></div>
-<div class="page-header">
-  <div class="page-header-bg"></div>
-  <div class="page-header-glow"></div>
-  <div class="page-header-content">
+
+<div class="ph">
+  <div class="ph-img"><img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Elegant private dining room with candles" loading="eager"></div>
+  <div class="ph-overlay"></div>
+  <div class="ph-content">
     <span class="eyebrow">Private Events & Catering</span>
     <h1>Private <em>Dining</em></h1>
-    <p>Three intimate rooms, a dedicated events team, and a kitchen that brings the full Harbor & Ash experience to every private gathering — from twelve to two hundred guests.</p>
+    <p>Three intimate rooms, a dedicated events team, and a kitchen that brings the full Harbor & Ash experience to every private gathering — from twelve to one hundred guests.</p>
   </div>
 </div>
 
 <!-- ROOMS -->
-<section class="rooms-section">
+<section class="rooms">
   <span class="eyebrow">Our Private Spaces</span>
   <h2 class="sec-title reveal">Three <em>Rooms</em></h2>
   <div class="rooms-grid">
     <div class="room-card reveal">
-      <div class="room-visual">
-        🕯️
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Intimate candlelit dining room" loading="lazy">
         <span class="room-tag">Intimate</span>
       </div>
       <div class="room-info">
         <div class="room-name">The Ash Room</div>
         <div class="room-cap">Up to 20 Guests</div>
         <div class="room-desc">Our most intimate private space — warm, candlelit, and surrounded by dark reclaimed wood. Ideal for small celebrations, anniversaries, and business dinners.</div>
-        <ul class="room-features">
-          <li>Private entrance available</li>
-          <li>Custom menu options</li>
-          <li>Dedicated server</li>
-          <li>AV on request</li>
-        </ul>
+        <ul class="room-features"><li>Private entrance available</li><li>Custom menu options</li><li>Dedicated server</li><li>AV on request</li></ul>
       </div>
     </div>
-    <div class="room-card reveal reveal-delay-1">
-      <div class="room-visual">
-        🌊
+    <div class="room-card reveal reveal-d1">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Private dining room with harbor view" loading="lazy">
         <span class="room-tag">Harbor View</span>
       </div>
       <div class="room-info">
         <div class="room-name">The Harbor Room</div>
         <div class="room-cap">Up to 60 Guests</div>
         <div class="room-desc">Floor-to-ceiling windows overlooking the water, copper pendant lighting, and a fireplace along the far wall. Stunning for rehearsal dinners and milestone birthdays.</div>
-        <ul class="room-features">
-          <li>Full harbor views</li>
-          <li>Fireplace seating</li>
-          <li>Private bar access</li>
-          <li>Cocktail reception setup</li>
-        </ul>
+        <ul class="room-features"><li>Full harbor views</li><li>Fireplace seating</li><li>Private bar access</li><li>Cocktail reception setup</li></ul>
       </div>
     </div>
-    <div class="room-card reveal reveal-delay-2">
-      <div class="room-visual">
-        🏛️
+    <div class="room-card reveal reveal-d2">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Grand dining loft with open kitchen view" loading="lazy">
         <span class="room-tag">Full Buyout</span>
       </div>
       <div class="room-info">
         <div class="room-name">The Hearth Loft</div>
         <div class="room-cap">Up to 120 Guests</div>
-        <div class="room-desc">The full upper level of the restaurant — open beams, exposed brick, and a view directly into the main kitchen hearth. Dramatic and versatile for corporate events and galas.</div>
-        <ul class="room-features">
-          <li>Open kitchen view</li>
-          <li>Chef's station available</li>
-          <li>Full AV + projection</li>
-          <li>Custom room layouts</li>
-        </ul>
+        <div class="room-desc">The full upper level — open beams, exposed brick, and a view directly into the main kitchen hearth. Dramatic and versatile for corporate events and galas.</div>
+        <ul class="room-features"><li>Open kitchen view</li><li>Chef's station available</li><li>Full AV + projection</li><li>Custom room layouts</li></ul>
       </div>
     </div>
   </div>
 </section>
 
 <!-- EVENT TYPES -->
-<section class="events-section">
-  <span class="eyebrow">Occasions We Celebrate</span>
-  <h2 class="sec-title reveal">Every <em>Gathering, Done Right</em></h2>
-  <div class="events-grid">
-    <div class="event-card reveal">
-      <span class="event-icon">💍</span>
-      <div class="event-name">Rehearsal Dinners</div>
-      <div class="event-desc">The night before the wedding deserves its own moment. We work with couples and their planners to design a dinner that feels warm, personal, and completely memorable — with a menu that honors the occasion.</div>
-    </div>
-    <div class="event-card reveal reveal-delay-1">
-      <span class="event-icon">🎂</span>
-      <div class="event-name">Milestone Birthdays</div>
-      <div class="event-desc">Whether it's a 40th, 50th, or 70th — we set the table for the kind of birthday dinner that people remember. Custom menus, personalized touches, and a room that feels like a celebration.</div>
-    </div>
-    <div class="event-card reveal">
-      <span class="event-icon">💼</span>
-      <div class="event-name">Corporate Dinners</div>
-      <div class="event-desc">Private dining that impresses — for team dinners, client entertainment, board meetings, and quarterly events. Full AV available, custom menus, and discreet, professional service.</div>
-    </div>
-    <div class="event-card reveal reveal-delay-1">
-      <span class="event-icon">🥂</span>
-      <div class="event-name">Celebrations & Galas</div>
-      <div class="event-desc">From gallery openings to nonprofit galas, we host the events that call for exceptional food and a room that makes an impression. The Hearth Loft seats up to 120 for a seated dinner.</div>
-    </div>
+<div class="events">
+  <div class="event-img-col reveal">
+    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Elegant event celebration with guests" loading="lazy">
+    <div class="event-img-overlay"></div>
   </div>
-</section>
+  <div class="event-text-col">
+    <h2>Occasions We <em>Celebrate</em></h2>
+    <ul class="event-list">
+      <li class="event-item reveal"><span class="ei-icon">💍</span><div><div class="ei-name">Rehearsal Dinners</div><div class="ei-desc">The night before the wedding deserves its own moment. Custom menus, personal touches, a room that feels like the beginning of something.</div></div></li>
+      <li class="event-item reveal reveal-d1"><span class="ei-icon">🎂</span><div><div class="ei-name">Milestone Birthdays</div><div class="ei-desc">Whether it's a 40th, 50th, or 70th — we set the table for the kind of birthday dinner that people remember for years.</div></div></li>
+      <li class="event-item reveal reveal-d2"><span class="ei-icon">💼</span><div><div class="ei-name">Corporate Dinners</div><div class="ei-desc">Private dining that impresses — for team dinners, client entertainment, board meetings, and quarterly events. Full AV available.</div></div></li>
+      <li class="event-item reveal reveal-d3"><span class="ei-icon">🥂</span><div><div class="ei-name">Celebrations & Galas</div><div class="ei-desc">From gallery openings to nonprofit galas, we host events that call for exceptional food and a room that makes an impression.</div></div></li>
+    </ul>
+  </div>
+</div>
 
 <!-- PROCESS -->
 <section class="process">
   <span class="eyebrow">How It Works</span>
   <h2 class="sec-title reveal">Planning Your <em>Event</em></h2>
   <div class="process-steps">
-    <div class="step reveal">
-      <div class="step-num">1</div>
-      <div class="step-title">Reach Out</div>
-      <div class="step-desc">Contact our events team with your date, guest count, and any initial ideas. We respond within one business day.</div>
-    </div>
-    <div class="step reveal reveal-delay-1">
-      <div class="step-num">2</div>
-      <div class="step-title">Consultation</div>
-      <div class="step-desc">We walk through room options, menu ideas, and any specific requests — in person, by phone, or by email.</div>
-    </div>
-    <div class="step reveal reveal-delay-2">
-      <div class="step-num">3</div>
-      <div class="step-title">Customize</div>
-      <div class="step-desc">Our kitchen designs a custom menu around your group, dietary needs, and the feeling you want to create.</div>
-    </div>
-    <div class="step reveal reveal-delay-3">
-      <div class="step-num">4</div>
-      <div class="step-title">Enjoy</div>
-      <div class="step-desc">On the night, our events team handles everything — from welcome drinks to the last course. You just show up.</div>
-    </div>
+    <div class="step reveal"><div class="step-num">1</div><div class="step-title">Reach Out</div><div class="step-desc">Contact our events team with your date, guest count, and any ideas. We respond within one business day.</div></div>
+    <div class="step reveal reveal-d1"><div class="step-num">2</div><div class="step-title">Consultation</div><div class="step-desc">We walk through room options, menu ideas, and specific requests — in person, by phone, or email.</div></div>
+    <div class="step reveal reveal-d2"><div class="step-num">3</div><div class="step-title">Customize</div><div class="step-desc">Our kitchen designs a custom menu around your group, dietary needs, and the feeling you want to create.</div></div>
+    <div class="step reveal reveal-d3"><div class="step-num">4</div><div class="step-title">Enjoy</div><div class="step-desc">On the night, our events team handles everything. You just show up.</div></div>
   </div>
 </section>
 
-<!-- MENU PACKAGES -->
-<section class="catering-menus">
-  <span class="eyebrow">Event Menu Options</span>
+<!-- PACKAGES -->
+<section class="packages">
+  <span class="eyebrow">Event Packages</span>
   <h2 class="sec-title reveal">Choose Your <em>Experience</em></h2>
-  <div class="menu-options">
-    <div class="menu-opt reveal">
-      <span class="opt-tag">Reception</span>
-      <div class="opt-name">Coastal Starter</div>
-      <div class="opt-guests">Up to 30 Guests</div>
-      <ul class="opt-includes">
-        <li>3 passed appetizers</li>
-        <li>Oyster station</li>
-        <li>Welcome cocktail</li>
-        <li>2-hour service window</li>
-        <li>Dedicated server</li>
-      </ul>
+  <div class="pkg-grid">
+    <div class="pkg reveal">
+      <span class="pkg-tag">Reception</span>
+      <div class="pkg-name">Coastal Starter</div>
+      <div class="pkg-guests">Up to 30 Guests</div>
+      <ul class="pkg-includes"><li>3 passed appetizers</li><li>Oyster station</li><li>Welcome cocktail</li><li>2-hour service window</li><li>Dedicated server</li></ul>
       <a class="btn btn-ghost" href="contact.html">Inquire</a>
     </div>
-    <div class="menu-opt featured reveal reveal-delay-1">
-      <span class="opt-tag">Most Popular</span>
-      <div class="opt-name">The Hearth Dinner</div>
-      <div class="opt-guests">12–60 Guests</div>
-      <ul class="opt-includes">
-        <li>4-course plated dinner</li>
-        <li>Choice of 2 proteins per course</li>
-        <li>Full bar for duration</li>
-        <li>Passed amuse-bouches</li>
-        <li>Wine pairings available</li>
-        <li>Dedicated events captain</li>
-      </ul>
+    <div class="pkg featured reveal reveal-d1">
+      <span class="pkg-tag">Most Popular</span>
+      <div class="pkg-name">The Hearth Dinner</div>
+      <div class="pkg-guests">12–60 Guests</div>
+      <ul class="pkg-includes"><li>4-course plated dinner</li><li>Choice of 2 proteins per course</li><li>Full bar for duration</li><li>Passed amuse-bouches</li><li>Wine pairings available</li><li>Dedicated events captain</li></ul>
       <a class="btn btn-fill" href="contact.html">Inquire</a>
     </div>
-    <div class="menu-opt reveal reveal-delay-2">
-      <span class="opt-tag">Full Buyout</span>
-      <div class="opt-name">The Full Experience</div>
-      <div class="opt-guests">60–120 Guests</div>
-      <ul class="opt-includes">
-        <li>Custom 5-course tasting menu</li>
-        <li>Chef's station / carving</li>
-        <li>Cocktail reception hour</li>
-        <li>Full open bar</li>
-        <li>Custom tablescaping</li>
-        <li>AV & projection included</li>
-      </ul>
+    <div class="pkg reveal reveal-d2">
+      <span class="pkg-tag">Full Buyout</span>
+      <div class="pkg-name">The Full Experience</div>
+      <div class="pkg-guests">60–120 Guests</div>
+      <ul class="pkg-includes"><li>Custom 5-course tasting menu</li><li>Chef's station / carving</li><li>Cocktail reception hour</li><li>Full open bar</li><li>Custom tablescaping</li><li>AV & projection included</li></ul>
       <a class="btn btn-ghost" href="contact.html">Inquire</a>
     </div>
   </div>
 </section>
 
-<!-- INQUIRY CTA -->
-<div class="inquiry-cta">
-  <span class="eyebrow">Let's Plan Something</span>
-  <h2>Every Event Deserves <em>a Table This Good</em></h2>
-  <p>Reach out to our events team and we'll handle every detail — from the menu to the last pour. We'd love to host you.</p>
-  <div class="inquiry-cta-btns">
-    <a class="btn btn-fill" href="contact.html">Plan Your Event</a>
-    <a class="btn btn-ghost" href="reservations.html">Make a Reservation</a>
+<!-- CTA -->
+<div class="private-cta">
+  <div class="private-cta-img"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Elegant dinner table setting" loading="lazy"></div>
+  <div class="private-cta-overlay"></div>
+  <div class="private-cta-content">
+    <span class="eyebrow">Let's Plan Something</span>
+    <h2>Every Event Deserves <em>a Table This Good</em></h2>
+    <p>Reach out to our events team — we'll handle every detail from the menu to the last pour.</p>
+    <div class="private-cta-btns"><a class="btn btn-fill" href="contact.html">Plan Your Event</a><a class="btn btn-ghost" href="reservations.html">Make a Reservation</a></div>
   </div>
 </div>
 
-<!-- FOOTER -->
 <footer class="footer">
   <div class="footer-grid">
-    <div class="footer-brand">
-      <span class="footer-logo">Harbor <span>&</span> Ash</span>
-      <p>A modern steak and seafood restaurant centered around open-fire cooking, fresh coastal ingredients, and an elevated dining experience.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Explore</h4>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">Our Story</a></li>
-        <li><a href="menu.html">Dinner Menu</a></li>
-        <li><a href="bar.html">Bar & Drinks</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Experiences</h4>
-      <ul>
-        <li><a href="private.html">Private Dining</a></li>
-        <li><a href="contact.html">Catering</a></li>
-        <li><a href="reservations.html">Reservations</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Hours & Location</h4>
-      <p>12 Harbor View Drive<br>Coastal District<br><br>
-        <strong style="color:var(--copper-pale)">Dinner</strong> Tue–Sun 5–10<br>
-        <strong style="color:var(--copper-pale)">Events</strong> By arrangement
-      </p>
-    </div>
+    <div class="footer-brand"><span class="footer-logo">Harbor <span>&</span> Ash</span><p>A modern steak and seafood restaurant centered around open-fire cooking, fresh coastal ingredients, and an elevated dining experience.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Dinner Menu</a></li><li><a href="bar.html">Bar & Drinks</a></li></ul></div>
+    <div class="footer-col"><h4>Experiences</h4><ul><li><a href="private.html">Private Dining</a></li><li><a href="contact.html">Catering</a></li><li><a href="reservations.html">Reservations</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Hours & Location</h4><p>12 Harbor View Drive<br>Coastal District<br><br><strong style="color:var(--copper-pale)">Dinner</strong> Tue–Sun 5–10<br><strong style="color:var(--copper-pale)">Events</strong> By arrangement</p></div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2024 Harbor & Ash. All rights reserved.</p>
-    <p>Private dining inquiries: events@harborandash.com</p>
-  </div>
+  <div class="footer-bottom"><p>© 2024 Harbor & Ash. All rights reserved.</p><p>Private dining: events@harborandash.com</p></div>
 </footer>
-
 <script src="main.js"></script>
 </body>
 </html>

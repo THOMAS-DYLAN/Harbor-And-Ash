@@ -1,26 +1,16 @@
 # Harbor & Ash — Website
 
-**7-page restaurant website. Drag, drop, done.**
+**7-page restaurant website with real photography. Drag, drop, done.**
 
 ---
 
-## How to publish on GitHub Pages
+## Deploy to GitHub Pages (no terminal needed)
 
-1. Go to [github.com](https://github.com) and create a new repository  
-   *(Name it anything — e.g. `harbor-ash-website`)*
-
-2. Click **"uploading an existing file"** on the new repo page
-
-3. Drag all files from this folder into the upload area and click **Commit changes**
-
-4. Go to **Settings → Pages**
-
-5. Under **Branch**, select `main` and click **Save**
-
-6. Your site will be live at:  
-   `https://YOUR-USERNAME.github.io/harbor-ash-website/`
-
-That's it. No terminal, no build step, no plugins.
+1. Go to [github.com](https://github.com) → create a new repository
+2. Click **"uploading an existing file"**
+3. Drag **all files from this folder** into the upload area → click **Commit changes**
+4. Go to **Settings → Pages** → set Branch to `main` → click **Save**
+5. Live at: `https://YOUR-USERNAME.github.io/REPO-NAME/`
 
 ---
 
@@ -30,30 +20,48 @@ That's it. No terminal, no build step, no plugins.
 |---|---|
 | `index.html` | Home |
 | `about.html` | About |
-| `menu.html` | Menu (tabbed: Dinner / Tasting / Brunch / Sides) |
+| `menu.html` | Menu — tabbed Dinner / Tasting / Brunch / Sides |
 | `bar.html` | Bar & Drinks |
 | `private.html` | Private Dining |
 | `reservations.html` | Reservations |
 | `contact.html` | Location & Contact |
-| `style.css` | All shared styles |
+| `style.css` | Shared design system |
 | `main.js` | Nav, mobile menu, scroll effects, forms |
+| `.nojekyll` | Required for GitHub Pages to serve plain HTML |
 
 ---
 
-## Things to replace before going live
+## Images
 
-- **Phone number:** Search `555-842-1190` across all files → replace with real number
-- **Address:** Search `12 Harbor View Drive` → replace with real address
-- **Email:** Search `harborandash.com` → replace with real email domain
-- **Forms:** The reservation and contact forms show a success message on submit but don't send data yet. To make them send emails, sign up at [formspree.io](https://formspree.io), get a form ID, and replace the `<form>` tag's action with `https://formspree.io/f/YOUR_ID` on `reservations.html` and `contact.html`
-- **Photos:** Replace the emoji visuals with real `<img>` tags pointing to your photos
+All images load from **Unsplash CDN** — no files to upload or manage. They are free, high-resolution, and licensed for commercial use. An internet connection is required for visitors to see them.
+
+If you want to replace any image with your own photography, find the `<img src="https://images.unsplash.com/...">` tag in the relevant HTML file and replace the URL with your own image path or URL.
 
 ---
 
-## Editing content
+## Before going live — replace these placeholders
 
-All content is plain HTML — open any file in a text editor (Notepad, TextEdit, VS Code) and edit directly.
+| What | Where to search | Replace with |
+|---|---|---|
+| Phone | `(555) 842-1190` in all files | Real phone number |
+| Address | `12 Harbor View Drive` | Real address |
+| Email | `harborandash.com` | Real email domain |
+| Hours | `reservations.html`, `contact.html` footer | Real hours |
 
-- Menu prices are in `menu.html` — look for `.item-price`
-- Hours are in `reservations.html` and `contact.html`
-- Colors are CSS variables at the top of `style.css` under `:root {}`
+---
+
+## Making forms send emails
+
+The forms currently show a success message but don't send data.
+To make them live using [Formspree](https://formspree.io) (free):
+
+1. Sign up at formspree.io and create a form
+2. In `reservations.html`, change `<form id="resForm" data-v>` to `<form action="https://formspree.io/f/YOUR_ID" method="POST">`
+3. Delete the custom submit script at the bottom of that file
+4. Do the same for `contact.html` (`id="contactForm"`)
+
+---
+
+## Editing colors
+
+All colors are CSS variables in `style.css` under `:root {}` at the top of the file.
